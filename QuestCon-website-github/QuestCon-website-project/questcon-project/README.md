@@ -1,0 +1,89 @@
+# QuestCon CTF '27 — Website
+
+Scroll-through Night City website for QuestCon CTF 2027 (OWASP Student Chapter PCCoE,
+supported by State Street & TrustLab IITB). Hybrid (online + offline), 23–24 Jan 2027,
+9 domains, ₹15,000 online prize pool, teams of 1–5, free registration on CTF7.
+
+This is the multi-file version of the site that was previously deployed as one
+self-contained `index.html`. Same design, content and behaviour — just split into
+proper files so it is easier to maintain and extend with a backend later.
+
+## Project structure
+
+```
+questcon-project/
+├── index.html                  # Page markup (tabs, hero, districts, sections)
+├── css/
+│   └── style.css               # All site styles
+├── js/
+│   ├── main.js                 # Site logic: scroll walk, districts, nav, FAQ
+│   └── vendor/
+│       └── three.min.js        # Three.js bundle (library + addons, MIT licensed)
+├── assets/
+│   ├── favicon.svg
+│   └── images/
+│       ├── night-city.webp     # Detailed anime Night City street background
+│       └── characters/         # One portrait per district guide
+│           ├── falco.webp          (OSINT)
+│           ├── lucy.webp           (Web Security)
+│           ├── kiwi.webp           (Cryptography)
+│           ├── maine.webp          (Forensics)
+│           ├── pilar.webp          (Reverse Engineering)
+│           ├── david-martinez.webp (Binary Exploitation)
+│           ├── dorio.webp          (Steganography)
+│           ├── adam-smasher.webp   (AI Security)
+│           └── rebecca.webp        (MISC)
+├── api/
+│   └── README.md               # Backend plan / placeholder (no backend yet)
+├── package.json                # `npm start` runs a local static server
+└── .gitignore
+```
+
+Fonts (Road Rage, Orbitron, Rajdhani, Share Tech Mono) load from Google Fonts.
+
+## Run locally
+
+Do **not** just double-click `index.html` (`file://`). Browsers restrict some
+things on `file://` pages, and relative asset loading is only guaranteed over
+HTTP. Use a simple local server instead — any one of these:
+
+```bash
+# Option 1: Python (no install needed on most systems)
+python3 -m http.server 5173
+
+# Option 2: npm
+npm start
+```
+
+Then open <http://localhost:5173> in your browser.
+
+## Deploy (GitHub + Vercel, existing setup)
+
+The live site is https://questcon-website.vercel.app, deployed by Vercel from
+the GitHub repo `shreya-0229/QUESTCON-website`, with Vercel's **Root Directory
+set to the `QuestCon-website-github` folder** inside that repo.
+
+To deploy this multi-file version:
+
+1. Open the repo → open the **`QuestCon-website-github`** folder.
+2. **Add file → Upload files** and upload the *contents* of this project
+   (`index.html`, `css/`, `js/`, `assets/`, and the rest) into that folder,
+   keeping the folder structure. GitHub's web upload accepts whole folders
+   by drag-and-drop.
+   - Alternative: clone the repo and copy the files in with git.
+3. Commit. Vercel redeploys automatically (usually under a minute).
+4. Hard-refresh the live link (Ctrl+Shift+R) to bypass cache.
+
+Important: `index.html` must sit directly inside `QuestCon-website-github/`,
+with `css/`, `js/` and `assets/` next to it — the page references them with
+relative paths (`css/style.css`, `js/main.js`, `assets/images/...`).
+
+The old stray files at the repo root (`index.html`,
+`QuestCon Scroll Prototype (1).html`) are not served and can be deleted
+for cleanliness.
+
+## Backend
+
+There is no backend yet — registration runs on CTF7
+(https://questcon.ctf7.com/). See [`api/README.md`](api/README.md) for where
+future backend code should go and ideas for endpoints when needed.
