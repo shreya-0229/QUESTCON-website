@@ -595,7 +595,8 @@
       cityGroup.add(bg);
     });
 
-    // 3 Holographic Architectural Billboards (exact original positions & scales)
+    // 3 Holographic Architectural Billboards (desktop positions preserved; responsive framing on portrait)
+    var signMeshes = [];
     [
       {
         tex: createNeonSignTexture("CTF7 // UPLINK", "24H GLOBAL COMPETITION", "#fcee0a", "#00e5ff"),
@@ -634,6 +635,7 @@
       sign.position.set(s.pos[0], s.pos[1], s.pos[2]);
       sign.rotation.y = s.rotY;
       cityGroup.add(sign);
+      signMeshes.push({ mesh: sign, pos: s.pos });
     });
 
     // Instanced Flying Cyber Traffic (exact original 14 streaks)
@@ -757,12 +759,29 @@
     function resize() {
       var w = window.innerWidth;
       var h = window.innerHeight;
+      var aspect = w / Math.max(1, h);
       isMobile = w < 768;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
       renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(1, h);
-      camera.fov = w < h ? 66 : 56;
+      camera.aspect = aspect;
+      if (aspect < 1.2) {
+        var targetHalfTan = 0.48;
+        var vFovRad = 2 * Math.atan(targetHalfTan / Math.max(0.42, aspect));
+        camera.fov = clamp(THREE.MathUtils.radToDeg(vFovRad), 56, 84);
+      } else {
+        camera.fov = 56;
+      }
       camera.updateProjectionMatrix();
+
+      var xScale = aspect < 1 ? clamp(aspect / 0.95, 0.66, 1) : 1;
+      var sScale = aspect < 1 ? clamp(aspect / 0.95, 0.76, 1) : 1;
+      var yLift = aspect < 1 ? (1 - xScale) * 3.4 : 0;
+      for (var si = 0; si < signMeshes.length; si++) {
+        var item = signMeshes[si];
+        item.mesh.position.set(item.pos[0] * xScale, item.pos[1] + yLift, item.pos[2]);
+        item.mesh.scale.set(sScale, sScale, 1);
+      }
+
       updateRawProgress();
     }
     window.addEventListener("resize", resize);
