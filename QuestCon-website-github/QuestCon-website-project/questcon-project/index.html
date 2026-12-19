@@ -11,8 +11,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Road+Rage&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/city-entry.css" />
 </head>
-<body>
+<body class="ce-intro-active">
+<div id="city-entry-stage" aria-label="QuestCon 2027 Cinematic City Entry">
+  <div class="ce-backdrop" aria-hidden="true">
+    <div class="ce-sky"></div>
+    <div class="ce-vignette"></div>
+    <div class="ce-scanlines"></div>
+  </div>
+  <canvas class="ce-canvas" aria-hidden="true"></canvas>
+
+  <section class="ce-ch1" aria-label="QuestCon CTF 2027 City Entry">
+    <div class="ce-hero-card">
+      <h1 class="ce-title">
+        <span class="ce-title-main">QUESTCON</span>
+        <span class="ce-title-sub">CTF 2027</span>
+      </h1>
+      <div class="ce-countdown" aria-live="off"></div>
+    </div>
+
+    <div class="ce-bottom-bar">
+      <div class="ce-meta-group">
+        <div>
+          <span class="ce-meta-label">WINDOW</span>
+          <span class="ce-meta-val">10 AM &#8211; 10 AM (24H)</span>
+        </div>
+        <div>
+          <span class="ce-meta-label">MODE</span>
+          <span class="ce-meta-val">Hybrid // Online + Offline</span>
+        </div>
+      </div>
+      <div class="ce-scroll-cue">
+        <span>SCROLL TO DESCEND</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <button class="ce-skip-btn" type="button" aria-label="Skip intro and enter Night City">Skip Intro &#8594;</button>
+</div>
 <img id="citybg" src="assets/images/night-city.webp" alt="" aria-hidden="true" fetchpriority="high" />
 <canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the nine QuestCon domains."></canvas>
 <div class="vignette"></div><div class="scan"></div>
@@ -77,6 +115,7 @@
   <button id="nextBtn" type="button" aria-label="Next district">↓</button>
 </div>
 <div id="bar"></div>
+<div id="entry-spacer" aria-hidden="true"></div>
 <div id="spacer"></div>
 
 <main class="site">
@@ -181,6 +220,7 @@
 </main>
 
 <script src="js/vendor/three.min.js"></script>
+<script src="js/city-entry.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
