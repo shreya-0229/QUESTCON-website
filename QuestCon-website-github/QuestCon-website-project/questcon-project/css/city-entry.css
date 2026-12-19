@@ -1,0 +1,361 @@
+/* ==========================================================================
+   QUESTCON '27 — Cinematic City Entry Stage (Isolated & Destination-Themed)
+   Scoped strictly under #city-entry-stage, #entry-spacer, and .ce-*
+   Adapted to Night City Edgerunners palette (#fcee0a, #00e5ff, #ff2a6d, #05060f)
+   ========================================================================== */
+
+#entry-spacer {
+  height: 125vh;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Hide destination header & walk UI cleanly while inside the cinematic entry */
+body.ce-intro-active header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+header {
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0s;
+}
+
+body.ce-intro-active header {
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+body.ce-intro-active #hero,
+body.ce-intro-active #socials,
+body.ce-intro-active #rail,
+body.ce-intro-active #hud,
+body.ce-intro-active #walkbtns,
+body.ce-intro-active #bar {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Main fixed entry stage layered over #citybg/#city and below header & .site */
+#city-entry-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  overflow: hidden;
+  background: transparent;
+  color: #eef2ff;
+  pointer-events: none;
+  opacity: 1;
+  will-change: opacity;
+}
+
+/* Progressive atmospheric blur & brightness reveal on her existing Night City layers */
+body.ce-revealing #citybg,
+body.ce-revealing #city {
+  filter: blur(var(--ce-bg-blur, 0px)) brightness(var(--ce-bg-bright, 1)) saturate(var(--ce-bg-sat, 1));
+  will-change: filter;
+}
+
+#city-entry-stage.ce-hidden {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none !important;
+}
+
+/* ---------- Layer 0: Night City Atmospheric Horizon Backdrop (radial vanishing-point reveal) ---------- */
+#city-entry-stage .ce-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: transparent;
+  will-change: opacity;
+}
+
+#city-entry-stage .ce-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse var(--ce-hole-w, 38%) var(--ce-hole-h, 30%) at 50% 55%,
+      rgba(36, 12, 42, var(--ce-center-veil, 1)) 0%,
+      rgba(18, 8, 28, var(--ce-mid-veil, 1)) 52%,
+      rgba(5, 6, 15, var(--ce-edge-veil, 1)) 100%
+    );
+}
+
+#city-entry-stage .ce-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 6, 15, 0.62) 0%,
+      rgba(5, 6, 15, 0.08) 38%,
+      rgba(52, 18, 56, 0.14) 68%,
+      rgba(5, 6, 15, 0.78) 100%
+    ),
+    radial-gradient(circle at 50% 55%, transparent 38%, rgba(5, 6, 15, 0.68) 100%);
+}
+
+#city-entry-stage .ce-scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffffff 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* ---------- Layer 1: 3D Procedural Cyber City Canvas ---------- */
+#city-entry-stage .ce-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Layer 2: Hero Overlay ---------- */
+#city-entry-stage .ce-ch1 {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vh, 5.5rem) clamp(1rem, 4vw, 2rem) clamp(1.25rem, 3.5vh, 2.25rem);
+  will-change: transform, opacity;
+}
+
+#city-entry-stage .ce-hero-card {
+  margin: auto;
+  width: fit-content;
+  max-width: 92vw;
+  padding: clamp(0.8rem, 2.2vw, 1.5rem) clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 6, 15, 0.52) 0%,
+    rgba(5, 6, 15, 0.22) 55%,
+    transparent 80%
+  );
+}
+
+#city-entry-stage .ce-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  font-family: "Road Rage", "Orbitron", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+#city-entry-stage .ce-title-main {
+  display: block;
+  font-size: clamp(4.2rem, 13.5vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  color: #eef2ff;
+  text-shadow:
+    0 0 38px rgba(0, 229, 255, 0.5),
+    5px 5px 0 rgba(255, 42, 109, 0.62),
+    -3px -2px 0 rgba(0, 229, 255, 0.45);
+}
+
+#city-entry-stage .ce-title-sub {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 4.5vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: 0.18em;
+  color: #fcee0a;
+  text-shadow:
+    0 0 28px rgba(252, 238, 10, 0.52),
+    3px 3px 0 rgba(255, 42, 109, 0.55);
+}
+
+/* Countdown boxes adapted to destination chamfered dark-panel + cyan/yellow tokens */
+#city-entry-stage .ce-countdown {
+  margin-top: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#city-entry-stage .ce-cd-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.35rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(6, 8, 20, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-top: 2px solid #fcee0a;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+#city-entry-stage .ce-cd-val {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.3vw, 1.25rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: #eef2ff;
+}
+
+#city-entry-stage .ce-cd-lbl {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #00e5ff;
+  margin-top: 0.15rem;
+}
+
+#city-entry-stage .ce-cd-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(6, 8, 20, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: #fcee0a;
+}
+
+#city-entry-stage .ce-cd-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #00e5ff;
+}
+
+/* Bottom metadata & scroll cue strip */
+#city-entry-stage .ce-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+#city-entry-stage .ce-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+}
+
+#city-entry-stage .ce-meta-label {
+  display: block;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  color: #a7b0d8;
+  text-transform: uppercase;
+}
+
+#city-entry-stage .ce-meta-val {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  color: #eef2ff;
+}
+
+#city-entry-stage .ce-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: #fcee0a;
+  text-transform: uppercase;
+}
+
+#city-entry-stage .ce-scroll-cue svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #city-entry-stage .ce-scroll-cue {
+    animation: cePulse 2.1s ease-in-out infinite;
+  }
+}
+
+@keyframes cePulse {
+  0%, 100% { opacity: 0.95; transform: translateY(0); }
+  50% { opacity: 0.55; transform: translateY(3px); }
+}
+
+/* ---------- Layer 3: Skip / Enter Trigger ---------- */
+#city-entry-stage .ce-skip-btn {
+  position: absolute;
+  top: clamp(0.85rem, 2.5vh, 1.35rem);
+  right: clamp(0.85rem, 3vw, 2rem);
+  z-index: 6;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.42rem 0.9rem;
+  background: rgba(6, 8, 20, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.38);
+  color: #eef2ff;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+#city-entry-stage .ce-skip-btn:hover {
+  border-color: #fcee0a;
+  color: #fcee0a;
+  background: rgba(6, 8, 20, 0.94);
+}
+
+@media (max-width: 640px) {
+  #city-entry-stage .ce-ch1 {
+    padding: 3.4rem 0.9rem 3.2rem;
+  }
+
+  #city-entry-stage .ce-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header {
+    transition: none;
+  }
+}
