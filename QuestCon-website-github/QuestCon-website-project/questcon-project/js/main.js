@@ -4,45 +4,45 @@ function init(){
 var errBox=document.getElementById('err');
 window.addEventListener('error',function(e){ errBox.style.display='block'; errBox.textContent='Renderer note: '+(e.message||'error'); });
 
-var DOMAINS=[
- {name:"OSINT",district:"Signal Alley",color:"#00e5ff",character:"Falco",image:"assets/images/characters/falco.webp",focus:"center 30%",line:"Find what's hiding in plain sight."},
- {name:"Web Security",district:"Neon Arcade Row",color:"#ff2a6d",character:"Lucy",image:"assets/images/characters/lucy.webp",focus:"center 24%",line:"Break the apps. Own the flag."},
- {name:"Cryptography",district:"Cipher Vault Quarter",color:"#fcee0a",character:"Kiwi",image:"assets/images/characters/kiwi.webp",focus:"center 22%",line:"Crack the code. Open the vault."},
- {name:"Forensics",district:"Ghost Archive",color:"#7c4dff",character:"Maine",image:"assets/images/characters/maine.webp",focus:"center 25%",line:"Deleted isn't gone. Prove it."},
- {name:"Reverse Engineering",district:"Chrome Workshop",color:"#00ffb3",character:"Pilar",image:"assets/images/characters/pilar.webp",focus:"center 28%",line:"Take the binary apart."},
- {name:"Binary Exploitation",district:"Overflow District",color:"#ff7a00",character:"David Martinez",image:"assets/images/characters/david-martinez.webp",focus:"center 25%",line:"Overflow it. Shell it."},
- {name:"Steganography",district:"Hidden Pixel Lane",color:"#ff4dd8",character:"Dorio",image:"assets/images/characters/dorio.webp",focus:"center 25%",line:"The flag is in the picture."},
- {name:"AI Security",district:"Neural Spire",color:"#4dc3ff",character:"Adam Smasher",image:"assets/images/characters/adam-smasher.webp",focus:"center 28%",line:"Jailbreak the machine."},
- {name:"MISC",district:"Glitch Bazaar",color:"#c6ff00",character:"Rebecca",image:"assets/images/characters/rebecca.webp",focus:"center 25%",line:"Expect the unexpected."}
+/* walk stops: event details, not domains (domains live in their own
+   section below). One side character card, other side the written detail. */
+var DETAILS=[
+ {label:"The Gig",title:"QUESTCON '27",sub:"Hybrid CTF",color:"#00e5ff",character:"David Martinez",image:"assets/images/characters/david-martinez-cutout.webp",focus:"center 25%",sign:"QUESTCON",line:"Night City's flag hunt, run by OWASP PCCoE.",facts:["OWASP PCCoE","Online + Offline"]},
+ {label:"Dates",title:"23\u201324 JAN",sub:"January 2027",color:"#ff2a6d",character:"Lucy",image:"assets/images/characters/lucy-cutout.webp",focus:"center 24%",sign:"DATES",line:"Two days. One city. Every flag counts.",facts:["23 Jan 2027","24 Jan 2027"]},
+ {label:"Time",title:"24 HOURS",sub:"10 AM \u2192 10 AM IST",color:"#fcee0a",character:"Kiwi",image:"assets/images/characters/kiwi-cutout.webp",focus:"center 22%",sign:"24HRS",line:"The clock starts 23 Jan, 10 AM IST \u2014 and doesn't stop.",facts:["Starts 23 Jan \u00b7 10 AM","Ends 24 Jan \u00b7 10 AM"]},
+ {label:"Registration",title:"FREE ENTRY",sub:"Registration open now",color:"#7c4dff",character:"Maine",image:"assets/images/characters/maine-cutout.webp",focus:"center 25%",sign:"REGISTER",line:"Grab your spot on CTF7 before the gate closes.",facts:["Closes 22 Jan 2027","questcon.ctf7.com"]},
+ {label:"Team Size",title:"TEAMS 1\u20135",sub:"Solo runners welcome",color:"#00ffb3",character:"Dorio",image:"assets/images/characters/dorio-cutout.webp",focus:"center 25%",sign:"TEAMS",line:"Run solo or bring your whole crew \u2014 up to five.",facts:["Solo OK","Crew of 5 max"]},
+ {label:"Mode",title:"ONLINE +<br>OFFLINE",sub:"Hybrid CTF",color:"#ff7a00",character:"Falco",image:"assets/images/characters/falco-cutout.webp",focus:"center 30%",sign:"HYBRID",line:"Jack in from anywhere, or show up in person.",facts:["Play from anywhere","Or on-site"]},
+ {label:"Prizes",title:"\u20b915,000",sub:"Online prize pool",color:"#ff4dd8",character:"Pilar",image:"assets/images/characters/pilar-cutout.webp",focus:"center 28%",sign:"PRIZES",line:"\u20b920,000 offline prize pool (tentative).",facts:["Online pool \u20b915,000","Offline pool \u20b920,000 tentative"]},
+ {label:"Who Can Join",title:"BEGINNERS<br>WELCOME",sub:"9 domains to explore",color:"#4dc3ff",character:"Rebecca",image:"assets/images/characters/rebecca-cutout.webp",focus:"center 25%",sign:"WELCOME",line:"First CTF? Perfect. Pick a district below and start.",facts:["9 domains","Domains below \u2193"]}
 ];
-var STOPS=DOMAINS.length+2; // hero + 9 + finale
+var STOPS=DETAILS.length+2; // hero + detail stops + finale
 
 /* ---------- build cards + rail ---------- */
 var cardsEl=document.getElementById('cards'), charactersEl=document.getElementById('characters'),
     railEl=document.getElementById('rail'), cardEls=[], characterEls=[], railEls=[];
-DOMAINS.forEach(function(d,i){
+DETAILS.forEach(function(d,i){
   var figure=document.createElement('figure');
-  figure.className='character '+(i%2===0?'right':'left');
+  figure.className='character'+(i%2===1?' flip':'');
   figure.style.setProperty('--accent',d.color);
   figure.style.setProperty('--focus',d.focus);
-  figure.setAttribute('aria-label',d.character+', '+d.name+' guide');
-  figure.innerHTML='<div class="char-frame"><img src="'+d.image+'" alt="'+d.character+', the '+d.name+' district guide" loading="eager" fetchpriority="low">'+
-    '<div class="char-shade"></div><div class="char-index">CREW 0'+(i+1)+'</div>'+
-    '<figcaption class="char-chip"><strong>'+d.character+'</strong></figcaption></div>'+
+  figure.setAttribute('aria-label',d.character+' presents '+d.label);
+  figure.style.display='none';
+  figure.innerHTML='<div class="char-frame"><img src="'+d.image+'" alt="'+d.character+', your guide for '+d.label+'" loading="eager" fetchpriority="low">'+
+    '<div class="char-shade"></div><div class="char-index">0'+(i+1)+' / 0'+DETAILS.length+'</div>'+
+    '<div class="char-name">'+d.character.split(' ')[0]+'</div>'+
+    '<div class="char-ep">EP.0'+(i+1)+'</div></div>'+
+    '<figcaption class="char-info"><div class="char-kicker">Stop 0'+(i+1)+' // '+d.label+'</div>'+
+    '<h2>'+d.title+'</h2><div class="char-district">'+d.sub+'</div>'+
+    '<blockquote>&ldquo;'+d.line+'&rdquo;</blockquote>'+
+    '<div class="char-facts">'+d.facts.map(function(f){return '<span>'+f+'</span>';}).join('')+'</div>'+
+    '<div class="row"><a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register →</a>'+
+    '<button class="next-link" type="button" data-next="'+(i+2)+'" aria-label="Next stop">Next ↓</button></div></figcaption>'+
     '<div class="char-base"></div>';
   charactersEl.appendChild(figure); characterEls.push(figure);
-
-  var c=document.createElement('article');
-  c.className='card '+(i%2===0?'left':'right'); c.style.display='none';
-  c.style.setProperty('--accent',d.color);
-  c.innerHTML='<div class="kicker"><span>0'+(i+1)+' / 09</span></div>'+
-    '<h2>'+d.name+'</h2><div class="district">'+d.district+'</div><p>'+d.line+'</p>'+
-    '<div class="row"><a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register →</a>'+
-    '<button class="next-link" type="button" data-next="'+(i+2)+'" aria-label="Next district">Next ↓</button></div>';
-  cardsEl.appendChild(c); cardEls.push(c);
   var b=document.createElement('button'); b.type='button';
-  b.setAttribute('aria-label','Go to '+d.name);
-  b.innerHTML='0'+(i+1)+'<span class="lbl">'+d.name+'</span>';
+  b.setAttribute('aria-label','Go to '+d.label);
+  b.innerHTML='0'+(i+1)+'<span class="lbl">'+d.label+'</span>';
   b.addEventListener('click',function(){ goTo(i+1); });
   railEl.appendChild(b); railEls.push(b);
 });
@@ -70,7 +70,7 @@ function canvasTex(w,h,draw){
 }
 var blinkers=[]; /* low-poly towers removed: the detailed anime street is the environment; 3D keeps gates, rain, traffic, portal */
 
-/* ---------- district gates + vertical neon signs ---------- */
+/* ---------- stop gates + vertical neon signs ---------- */
 function signTex(d){
   return canvasTex(192,768,function(g,w,h){
     g.fillStyle='rgba(4,5,16,.92)'; g.fillRect(0,0,w,h);
@@ -78,7 +78,7 @@ function signTex(d){
     g.fillStyle=d.color; g.textAlign='center';
     
     g.font='900 68px Orbitron, sans-serif';
-    var label=d.name.toUpperCase().replace(' ','');
+    var label=d.sign;
     var step=Math.min(78,(h-170)/label.length);
     for(var i=0;i<label.length;i++) g.fillText(label[i],w/2,112+i*step);
     g.font='28px "Share Tech Mono", monospace'; g.fillStyle='#ffffff';
@@ -95,7 +95,7 @@ function glowSprite(color,scale,opacity){
   s.scale.set(scale,scale,1); return s;
 }
 var DISTRICT_Z=function(i){ return -14-i*30; };
-DOMAINS.forEach(function(d,i){
+DETAILS.forEach(function(d,i){
   var z=DISTRICT_Z(i), side=i%2===0?-1:1, col=new THREE.Color(d.color);
   /* gate arch across the street */
   var gateMat=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.88});
@@ -107,7 +107,7 @@ DOMAINS.forEach(function(d,i){
   beam.position.set(0,11,z+7); scene.add(beam);
   var beam2=new THREE.Mesh(new THREE.BoxGeometry(17.8,.12,.12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));
   beam2.position.set(0,10.3,z+7); scene.add(beam2);
-  /* vertical sign on the district side */
+  /* vertical sign on the stop side */
   var sign=new THREE.Mesh(new THREE.PlaneGeometry(3.1,12.4),
     new THREE.MeshBasicMaterial({map:signTex(d),transparent:true,opacity:.94,side:THREE.DoubleSide}));
   sign.position.set(side*11.6,8.6,z+1); sign.rotation.y=side*-0.32; scene.add(sign);
@@ -121,7 +121,7 @@ DOMAINS.forEach(function(d,i){
 });
 
 /* ---------- portal finale ---------- */
-var PORTAL_Z=DISTRICT_Z(8)-46;
+var PORTAL_Z=DISTRICT_Z(DETAILS.length-1)-46;
 (function(){
   var ringMat=new THREE.MeshBasicMaterial({color:0xfcee0a});
   [11,8.6].forEach(function(r,i){
@@ -165,9 +165,223 @@ for(var vi=0;vi<14;vi++){
   scene.add(v); vehicles.push(v);
 }
 
+/* ---------- fly-in entry: rush through a neon corridor into Night City ---------- */
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var entryEl=document.getElementById('entry'), skipEl=document.getElementById('skipEntry');
+var entry={active:false,elapsed:0,last:0,graceUntil:0,dur:3400,group:null,mats:[],glitched:false,parts:null};
+var entryPlayedOnce=false;
+function knownSectionHash(){
+  var known={about:1,crew:1,domains:1,event:1,prizes:1,sponsors:1,faq:1};
+  return !!known[(location.hash||'').slice(1)];
+}
+function entryWanted(){
+  /* play on every fresh open; only a deliberate Skip or a deep link to a
+     real section suppresses it (a restored scroll position or an unknown
+     hash from the embedding shell must not) */
+  return !window.__entrySkipped && !knownSectionHash();
+}
+function buildCorridor(){
+  var portrait=window.innerWidth<window.innerHeight;
+  var halfW=portrait?5.4:11, frameTop=portrait?11.6:13.2, frameH=portrait?11.8:13.4;
+  var group=new THREE.Group(), mats=[];
+  var palette=[0x00e5ff,0xff2a6d,0x7c4dff,0xfcee0a];
+  var frameMats=palette.map(function(c){
+    var m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,fog:false});
+    mats.push(m); return m;
+  });
+  /* gate frames rushing past on both sides: thick bars, long corridor,
+     each one grows huge and whips past the screen edges as we fly through */
+  var horiz=new THREE.BoxGeometry(halfW*2,.38,.38), vert=new THREE.BoxGeometry(.38,frameH,.38);
+  for(var i=0;i<16;i++){
+    var z=148-i*6.8, mat=frameMats[i%4];
+    var top=new THREE.Mesh(horiz,mat); top.position.set(0,frameTop,z); group.add(top);
+    var bot=new THREE.Mesh(horiz,mat); bot.position.set(0,frameTop-frameH,z); group.add(bot);
+    [-halfW,halfW].forEach(function(x){
+      var side=new THREE.Mesh(vert,mat); side.position.set(x,frameTop-frameH/2,z); group.add(side);
+    });
+  }
+  /* runway light strips on the floor */
+  [[-halfW*.55,0x00e5ff],[halfW*.55,0xff2a6d]].forEach(function(s){
+    var m=new THREE.MeshBasicMaterial({color:s[1],transparent:true,opacity:0,fog:false}); mats.push(m);
+    var strip=new THREE.Mesh(new THREE.BoxGeometry(.2,.06,112),m);
+    strip.position.set(s[0],.02,97); group.add(strip);
+  });
+  /* pixel-light walls */
+  var N=1100, pos=new Float32Array(N*3), col=new Float32Array(N*3), cTmp=new THREE.Color();
+  for(var j=0;j<N;j++){
+    pos[j*3]=(j%2===0?-1:1)*(halfW+(Math.random()-.5)*2.2);
+    pos[j*3+1]=Math.random()*14.5-0.4;
+    pos[j*3+2]=44+Math.random()*110;
+    cTmp.setHex(palette[Math.floor(Math.random()*4)]);
+    col[j*3]=cTmp.r; col[j*3+1]=cTmp.g; col[j*3+2]=cTmp.b;
+  }
+  var pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pGeo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var dotTex=canvasTex(64,64,function(g){
+    var gr=g.createRadialGradient(32,32,2,32,32,32);
+    gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.4,'rgba(255,255,255,.85)');
+    gr.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=gr; g.fillRect(0,0,64,64);
+  });
+  var pMat=new THREE.PointsMaterial({size:.58,map:dotTex,vertexColors:true,transparent:true,
+    opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  mats.push(pMat); group.add(new THREE.Points(pGeo,pMat));
+  /* speed streaks */
+  var S=190, sPos=new Float32Array(S*6), sCol=new Float32Array(S*6);
+  for(var k=0;k<S;k++){
+    var ang=Math.random()*Math.PI*2, rad=3.2+Math.random()*(halfW-2.2);
+    var x=Math.cos(ang)*rad, y=6.4+Math.sin(ang)*rad*.72, z2=44+Math.random()*110;
+    sPos[k*6]=x; sPos[k*6+1]=y; sPos[k*6+2]=z2;
+    sPos[k*6+3]=x; sPos[k*6+4]=y; sPos[k*6+5]=z2+5.5;
+    cTmp.setHex(palette[Math.floor(Math.random()*4)]);
+    sCol[k*6]=cTmp.r; sCol[k*6+1]=cTmp.g; sCol[k*6+2]=cTmp.b;
+    sCol[k*6+3]=cTmp.r; sCol[k*6+4]=cTmp.g; sCol[k*6+5]=cTmp.b;
+  }
+  var sGeo=new THREE.BufferGeometry();
+  sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
+  sGeo.setAttribute('color',new THREE.BufferAttribute(sCol,3));
+  var sMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0,
+    depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  mats.push(sMat); group.add(new THREE.LineSegments(sGeo,sMat));
+  return {group:group,mats:mats};
+}
+function clamp01(v){ return Math.min(1,Math.max(0,v)); }
+function seg(p,a,b){ return clamp01((p-a)/(b-a)); }
+function onEntryPointer(){
+  /* ignore the tap/click that opened the page if it leaks through */
+  if(performance.now()<entry.graceUntil) return;
+  finishEntry();
+}
+function onEntryKey(e){ if(e.key==='Escape') finishEntry(); }
+function startEntry(){
+  if(entry.active || window.__entrySkipped) return;
+  if(window.__entrySafety){ clearTimeout(window.__entrySafety); window.__entrySafety=null; }
+  window.scrollTo(0,0); targetProg=0; shownProg=0;
+  var heroEl=document.getElementById('hero');
+  entry.parts={
+    presents:heroEl.querySelector('.presents'), title:heroEl.querySelector('h1'),
+    sub:heroEl.querySelector('.sub'), tag:heroEl.querySelector('.tag'),
+    cta:heroEl.querySelector('.cta'), sponsors:heroEl.querySelector('.hero-sponsors')
+  };
+  var built=buildCorridor();
+  entry.group=built.group; entry.mats=built.mats;
+  scene.add(entry.group);
+  entry.active=true; entryPlayedOnce=true;
+  entry.elapsed=0; entry.last=0; entry.glitched=false;
+  entry.graceUntil=performance.now()+700;
+  document.documentElement.classList.remove('entry-pending');
+  document.body.classList.add('entrying');
+  entryEl.style.display='block'; entryEl.style.transition='none'; entryEl.style.opacity='1';
+  skipEl.style.display='block';
+  /* far-away start frame immediately, so a replay never flashes the hero */
+  cityBg.style.transform='scale(0.34) translate(0%,0%)';
+  cityBg.style.filter='brightness(0.5)';
+  entry.parts.presents.style.opacity='0';
+  entry.parts.title.style.opacity='0';
+  entry.parts.sub.style.opacity='0';
+  entry.parts.tag.style.opacity='0';
+  entry.parts.cta.style.opacity='0';
+  entry.parts.cta.style.pointerEvents='none';
+  if(entry.parts.sponsors) entry.parts.sponsors.style.opacity='0';
+  /* only a deliberate tap on the overlay, the Skip button, or Escape ends
+     it early; scroll is locked (body.entrying) instead of skipping, so
+     scroll momentum from opening the page can't kill the zoom */
+  entryEl.addEventListener('pointerdown',onEntryPointer);
+  skipEl.addEventListener('click',skipEntry);
+  window.addEventListener('keydown',onEntryKey);
+}
+function finishEntry(){
+  if(!entry.active) return;
+  entry.active=false; entry.last=0;
+  document.body.classList.remove('entrying');
+  document.documentElement.classList.remove('entry-pending');
+  entryEl.removeEventListener('pointerdown',onEntryPointer);
+  skipEl.removeEventListener('click',skipEntry);
+  window.removeEventListener('keydown',onEntryKey);
+  skipEl.style.display='none';
+  entryEl.style.transition='opacity .3s ease';
+  entryEl.style.opacity='0';
+  setTimeout(function(){ entryEl.style.display='none'; },320);
+  if(entry.group){
+    scene.remove(entry.group);
+    entry.group.traverse(function(o){
+      if(o.geometry) o.geometry.dispose();
+      if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); }
+    });
+    entry.group=null; entry.mats=[];
+  }
+  if(entry.parts){
+    Object.keys(entry.parts).forEach(function(k){
+      entry.parts[k].style.opacity=''; entry.parts[k].style.transform='';
+      entry.parts[k].style.pointerEvents=''; entry.parts[k].style.filter='';
+    });
+    entry.parts.title.classList.remove('glitching');
+  }
+  cityBg.style.filter='';
+  camera.fov=(window.innerWidth<window.innerHeight)?74:62;
+  camera.updateProjectionMatrix();
+}
+function skipEntry(){
+  if(performance.now()<entry.graceUntil) return;
+  finishEntry();
+}
+/* drives the zoom: camera flies 152 -> 44 through the corridor while the
+   city background grows from far away (scale .34) to full screen (1.08),
+   FOV warps wide mid-rush, and the title grows from tiny to hero size.
+   Returns true while running. */
+function driveEntry(now){
+  if(!entry.active) return false;
+  /* clock accumulates only visible frame time, capped per frame: if the
+     page loads hidden or the panel is still opening, the zoom waits
+     instead of playing out unseen and landing on the hero */
+  if(!entry.last) entry.last=now;
+  var dt=Math.min(now-entry.last,250); entry.last=now;
+  if(document.hidden) return true;
+  entry.elapsed+=dt;
+  var p=clamp01(entry.elapsed/entry.dur);
+  var rush=1-Math.pow(1-p,2); /* fast zoom, gentle settle into the hero */
+  var baseFov=(window.innerWidth<window.innerHeight)?74:62;
+  /* telephoto-tight at the far start, warp-wide at peak speed, normal at rest */
+  var bell=Math.max(0,Math.sin(Math.PI*Math.min(1,p*1.02)));
+  camera.fov=baseFov-6*(1-seg(p,0,.25))+28*Math.pow(bell,1.5)*seg(p,.05,.3);
+  camera.updateProjectionMatrix();
+  camera.position.set(Math.sin(p*Math.PI*2)*0.8*(1-p),7.4-rush*0.9,152-rush*108);
+  camera.lookAt(0,9,-60);
+  camera.rotation.z+=Math.sin(p*Math.PI*3)*0.035*(1-p); /* slight flight roll */
+  streetGlow.position.set(0,9,camera.position.z-26);
+  var fade=seg(p,0,.06)*(1-seg(p,.82,.97));
+  entry.mats.forEach(function(m){ m.opacity=fade*.95; });
+  entryEl.style.opacity=String(1-seg(p,.18,.78));
+  /* the zoom itself: geometric growth, like approaching a real place */
+  var zoom=0.34*Math.pow(1.08/0.34,rush);
+  cityBg.style.transform='scale('+zoom.toFixed(4)+') translate(0%,0%)';
+  cityBg.style.filter='brightness('+(0.5+0.5*rush).toFixed(3)+')';
+  var parts=entry.parts;
+  var tp=seg(p,.42,.82), te=1-Math.pow(1-tp,3);
+  var ts=0.15*Math.pow(1/0.15,te)+0.05*Math.sin(tp*Math.PI)*tp; /* tiny -> full, slight overshoot */
+  parts.title.style.opacity=String(seg(p,.42,.58));
+  parts.title.style.transform='rotate(-2deg) scale('+ts.toFixed(4)+')';
+  parts.title.style.filter='blur('+((1-te)*7).toFixed(2)+'px)';
+  if(p>.8&&!entry.glitched){ entry.glitched=true; parts.title.classList.add('glitching'); }
+  parts.presents.style.opacity=String(seg(p,.62,.8));
+  parts.sub.style.opacity=String(seg(p,.72,.88));
+  parts.sub.style.transform='translateY('+((1-seg(p,.72,.88))*16).toFixed(1)+'px)';
+  parts.tag.style.opacity=String(seg(p,.8,.93));
+  parts.tag.style.transform='translateY('+((1-seg(p,.8,.93))*14).toFixed(1)+'px)';
+  parts.cta.style.opacity=String(seg(p,.87,1));
+  parts.cta.style.transform='translateY('+((1-seg(p,.87,1))*12).toFixed(1)+'px)';
+  if(parts.sponsors){
+    parts.sponsors.style.opacity=String(seg(p,.9,1));
+    parts.sponsors.style.transform='translateY('+((1-seg(p,.9,1))*12).toFixed(1)+'px)';
+  }
+  if(p>=1) finishEntry();
+  return true;
+}
+
 /* ---------- camera path (scroll = walking) ---------- */
 var KEYS=[{p:[0,6.5,44],l:[0,9,-60]}];
-DOMAINS.forEach(function(d,i){
+DETAILS.forEach(function(d,i){
   var side=i%2===0?-1:1;
   KEYS.push({p:[side*-2.6,3.4,DISTRICT_Z(i)+24],l:[side*6.5,7.5,DISTRICT_Z(i)-4]});
 });
@@ -193,7 +407,7 @@ var targetProg=0, shownProg=0, activeStop=-1;
 var spacerEl=document.getElementById('spacer');
 function walkMax(){ return Math.max(1,spacerEl.offsetHeight-window.innerHeight); }
 var tabEls=Array.prototype.slice.call(document.querySelectorAll('nav.tabs a.tab'));
-var sectionIds=['about','domains','event','prizes','sponsors','faq'];
+var sectionIds=['about','crew','domains','event','prizes','sponsors','faq'];
 function setTab(id){
   tabEls.forEach(function(a){ a.classList.toggle('on',a.getAttribute('data-tab')===id); });
 }
@@ -234,11 +448,14 @@ function setActive(stop){
     if(stop===i+1){ c.style.display=''; requestAnimationFrame(function(){ c.classList.add('on'); }); }
     else { c.classList.remove('on'); c.style.display='none'; }
   });
-  characterEls.forEach(function(character,i){ character.classList.toggle('on',stop===i+1); });
+  characterEls.forEach(function(character,i){
+    if(stop===i+1){ character.style.display=''; requestAnimationFrame(function(){ character.classList.add('on'); }); }
+    else { character.classList.remove('on'); character.style.display='none'; }
+  });
   railEls.forEach(function(b,i){ b.classList.toggle('on',stop===i+1); });
   if(stop===0){ hudNow.textContent='Night City'; hudCount.textContent='Scroll ↓'; }
-  else if(stop===STOPS-1){ hudNow.textContent='The Portal'; hudCount.textContent='09 / 09'; }
-  else { hudNow.textContent=DOMAINS[stop-1].name; hudCount.textContent='0'+stop+' / 09'; }
+  else if(stop===STOPS-1){ hudNow.textContent='The Portal'; hudCount.textContent='0'+DETAILS.length+' / 0'+DETAILS.length; }
+  else { hudNow.textContent=DETAILS[stop-1].label; hudCount.textContent='0'+stop+' / 0'+DETAILS.length; }
 }
 document.getElementById('walkBtn').addEventListener('click',function(){ goTo(1); });
 document.getElementById('againBtn').addEventListener('click',function(){ goTo(0); });
@@ -268,9 +485,6 @@ tabEls.forEach(function(a){
 document.querySelectorAll('[data-section]').forEach(function(b){
   b.addEventListener('click',function(){ goSection(b.getAttribute('data-section')); });
 });
-document.querySelectorAll('[data-district]').forEach(function(card){
-  card.addEventListener('click',function(){ goTo(parseInt(card.getAttribute('data-district'),10)); setTab('world'); });
-});
 window.addEventListener('scroll',readScroll,{passive:true});
 
 function resize(){
@@ -282,6 +496,26 @@ function resize(){
 }
 window.addEventListener('resize',function(){ resize(); readScroll(); });
 resize(); readScroll(); setActive(0);
+/* start now if visible; if the page was loaded hidden (preloaded panel),
+   wait until it is actually shown so the zoom is seen from frame one.
+   Returning to the page at the hero after being away replays the entry,
+   which covers shells that keep the page alive when the panel closes. */
+var hiddenAt=0;
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){ hiddenAt=performance.now(); return; }
+  var away=hiddenAt?performance.now()-hiddenAt:0; hiddenAt=0;
+  if(entry.active){ entry.last=0; return; }
+  if(!entryPlayedOnce){ if(entryWanted()) startEntry(); return; }
+  if(away>2000 && entryWanted() && window.scrollY<window.innerHeight*0.6) startEntry();
+});
+window.addEventListener('pageshow',function(e){
+  if(e.persisted && !entry.active && entryWanted() &&
+     window.scrollY<window.innerHeight*0.6) startEntry();
+});
+if(entryWanted()){
+  if(!document.hidden) startEntry();
+  /* else: entry-pending holds the far-away start frame until visible */
+} else document.documentElement.classList.remove('entry-pending');
 
 var clock=new THREE.Clock();
 function animate(){
@@ -290,14 +524,17 @@ function animate(){
     var dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
     shownProg+=(targetProg-shownProg)*Math.min(1,dt*4.5); /* buttery camera lag */
     if(Math.abs(targetProg-shownProg)<0.0004) shownProg=targetProg;
-    placeCamera(shownProg,t);
-    /* anime street parallax: slow zoom toward the vanishing point + gentle
-       side-pan per district, so scrolling feels like walking down the road */
-    var bf=shownProg*(STOPS-1), bidx=Math.min(Math.floor(bf),STOPS-2), bt=smooth(bf-bidx);
-    var panStops=[0,-1.1,1.1,-1.1,1.1,-1.1,1.1,-1.1,1.1,-1.1,0];
-    var panX=panStops[bidx]+(panStops[bidx+1]-panStops[bidx])*bt;
-    var zoom=reducedMotion?1.08:(1.08+shownProg*0.38);
-    cityBg.style.transform='scale('+zoom.toFixed(4)+') translate('+(reducedMotion?0:panX).toFixed(3)+'%,'+(-shownProg*1.1).toFixed(3)+'%)';
+    var entering=driveEntry(performance.now());
+    if(!entering){
+      placeCamera(shownProg,t);
+      /* anime street parallax: slow zoom toward the vanishing point + gentle
+         side-pan per stop, so scrolling feels like walking down the road */
+      var bf=shownProg*(STOPS-1), bidx=Math.min(Math.floor(bf),STOPS-2), bt=smooth(bf-bidx);
+      var panStops=[0,-1.1,1.1,-1.1,1.1,-1.1,1.1,-1.1,1.1,0];
+      var panX=panStops[bidx]+(panStops[bidx+1]-panStops[bidx])*bt;
+      var zoom=reducedMotion?1.08:(1.08+shownProg*0.38);
+      cityBg.style.transform='scale('+zoom.toFixed(4)+') translate('+(reducedMotion?0:panX).toFixed(3)+'%,'+(-shownProg*1.1).toFixed(3)+'%)';
+    }
     bar.style.width=(shownProg*100)+'%';
     setActive(Math.round(shownProg*(STOPS-1)));
     if(!reducedMotion){

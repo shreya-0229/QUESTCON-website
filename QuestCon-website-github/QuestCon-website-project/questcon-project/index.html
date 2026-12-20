@@ -4,8 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" as="image" href="assets/images/night-city.webp" />
+<script src="js/entry.js"></script>
 <title>QuestCon '27 — Scroll to Walk Night City</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,15 +15,19 @@
 </head>
 <body>
 <img id="citybg" src="assets/images/night-city.webp" alt="" aria-hidden="true" fetchpriority="high" />
-<canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the nine QuestCon domains."></canvas>
+<canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the QuestCon event details."></canvas>
 <div class="vignette"></div><div class="scan"></div>
+<div id="entry" aria-hidden="true"></div>
+<button id="skipEntry" type="button">Skip entry →</button>
+<script src="js/skip-entry.js"></script>
 <div id="err" role="alert"></div>
 
 <header>
-  <a class="wordmark" href="#" id="homeLink">QUEST<b>CON</b></a>
+  <a class="wordmark" href="#" id="homeLink" aria-label="QuestCon home"><img class="owasp-logo" src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"><span class="wm-text">QUEST<b>CON</b></span></a>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a class="tab on" href="#" data-tab="world">World</a>
     <a class="tab" href="#about" data-tab="about">About</a>
+    <a class="tab" href="#crew" data-tab="crew">Crew</a>
     <a class="tab" href="#domains" data-tab="domains">Domains</a>
     <a class="tab" href="#event" data-tab="event">Event</a>
     <a class="tab" href="#prizes" data-tab="prizes">Prizes</a>
@@ -43,6 +48,13 @@
   <div class="cta">
     <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register free →</a>
     <button class="btn btn-ghost" id="walkBtn" type="button">Walk the city ↓</button>
+  </div>
+  <div class="hero-sponsors" aria-label="Supported by IIT Bombay Trust Lab and State Street">
+    <div class="sponsor-label">Supported by</div>
+    <div class="sponsor-plates">
+      <span class="sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></span>
+      <span class="sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></span>
+    </div>
   </div>
 </section>
 
@@ -70,11 +82,11 @@
   <a class="reg" href="https://questcon.ctf7.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>Register</a>
 </footer>
 
-<div id="rail" aria-label="Jump to a district"></div>
+<div id="rail" aria-label="Jump to an event detail"></div>
 <div id="hud"><b id="hudNow">Night City Gate</b> · <span id="hudCount">Scroll ↓</span></div>
 <div id="walkbtns">
-  <button id="prevBtn" type="button" aria-label="Previous district">↑</button>
-  <button id="nextBtn" type="button" aria-label="Next district">↓</button>
+  <button id="prevBtn" type="button" aria-label="Previous stop">↑</button>
+  <button id="nextBtn" type="button" aria-label="Next stop">↓</button>
 </div>
 <div id="bar"></div>
 <div id="spacer"></div>
@@ -83,7 +95,7 @@
   <section class="sec" id="about" style="--acc:#00e5ff">
     <div class="sec-inner">
       <div class="sec-kicker">01 // About</div>
-      <h2>Jack <span>In.</span></h2>
+      <h2 class="jack">Jack <span>In.</span></h2>
       <p class="lead">Hybrid CTF — <span>online + offline.</span><br>23–24 Jan 2027 · 24 hours · beginners welcome.</p>
       <div class="chips">
         <span class="chip"><b>24</b> Hours</span>
@@ -91,48 +103,139 @@
         <span class="chip"><b>₹15,000</b> Prize Pool</span>
         <span class="chip"><b>9</b> Domains</span>
         <span class="chip">Entry <b>Free</b></span>
+        <span class="chip"><b>₹20,000</b> Offline Pool · Tentative</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="crew" style="--acc:#fcee0a">
+    <div class="sec-inner">
+      <div class="sec-kicker">02 // The Crew</div>
+      <h2>Meet the <span>Crew</span></h2>
+      <div class="crew-list">
+        <article class="crew-card" style="--acc:#fcee0a">
+          <div class="crew-art"><img src="assets/images/characters/david-martinez-cutout.webp" alt="David Martinez character outline cut-out" loading="lazy"></div>
+          <div class="crew-info">
+            <div class="crew-kicker">EP.01 // Built Different</div>
+            <h3>David Martinez</h3>
+            <div class="crew-role">Lead Runner · Speed &amp; Exploit</div>
+            <blockquote>&ldquo;Speed wins. Overflow it before the ICE even blinks.&rdquo;</blockquote>
+            <div class="crew-foot"><span class="tagchip">Binary Exploitation</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
+          </div>
+        </article>
+        <article class="crew-card" style="--acc:#00e5ff">
+          <div class="crew-art"><img src="assets/images/characters/lucy-cutout.webp" alt="Lucy character outline cut-out" loading="lazy"></div>
+          <div class="crew-info">
+            <div class="crew-kicker">EP.02 // Ghost in the ICE</div>
+            <h3>Lucyna Kushinada</h3>
+            <div class="crew-role">Netrunner · Shell &amp; API Breach</div>
+            <blockquote>&ldquo;Every wall has a seam. I find seams.&rdquo;</blockquote>
+            <div class="crew-foot"><span class="tagchip">Web Security</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
+          </div>
+        </article>
+        <article class="crew-card" style="--acc:#ff2a6d">
+          <div class="crew-art"><img src="assets/images/characters/maine-cutout.webp" alt="Maine character outline cut-out" loading="lazy"></div>
+          <div class="crew-info">
+            <div class="crew-kicker">EP.03 // Keep Running</div>
+            <h3>Maine</h3>
+            <div class="crew-role">Fixer · Strategy &amp; Command</div>
+            <blockquote>&ldquo;Nobody runs solo. We finish the gig together.&rdquo;</blockquote>
+            <div class="crew-foot"><span class="tagchip">Forensics</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="sec" id="domains" style="--acc:#ff2a6d">
     <div class="sec-inner">
-      <div class="sec-kicker">02 // Domains</div>
+      <div class="sec-kicker">03 // Domains</div>
       <h2>Pick Your <span>District</span></h2>
-      <p class="lead">Tap a card to walk that district ↑</p>
+      <p class="lead">Nine districts. Pick your battlefield.</p>
       <div class="domain-grid">
-        <button class="dcard" type="button" style="--acc:#00e5ff" data-district="1"><span class="num">01 / 09</span><h3>OSINT</h3><div class="dist">Signal Alley</div><div class="crew">Guide · <b>Falco</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#ff2a6d" data-district="2"><span class="num">02 / 09</span><h3>Web Security</h3><div class="dist">Neon Arcade Row</div><div class="crew">Guide · <b>Lucy</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#fcee0a" data-district="3"><span class="num">03 / 09</span><h3>Cryptography</h3><div class="dist">Cipher Vault Quarter</div><div class="crew">Guide · <b>Kiwi</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#7c4dff" data-district="4"><span class="num">04 / 09</span><h3>Forensics</h3><div class="dist">Ghost Archive</div><div class="crew">Guide · <b>Maine</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#00ffb3" data-district="5"><span class="num">05 / 09</span><h3>Reverse Engineering</h3><div class="dist">Chrome Workshop</div><div class="crew">Guide · <b>Pilar</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#ff7a00" data-district="6"><span class="num">06 / 09</span><h3>Binary Exploitation</h3><div class="dist">Overflow District</div><div class="crew">Guide · <b>David Martinez</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#ff4dd8" data-district="7"><span class="num">07 / 09</span><h3>Steganography</h3><div class="dist">Hidden Pixel Lane</div><div class="crew">Guide · <b>Dorio</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#4dc3ff" data-district="8"><span class="num">08 / 09</span><h3>AI Security</h3><div class="dist">Neural Spire</div><div class="crew">Guide · <b>Adam Smasher</b></div><span class="go">Walk it ↑</span></button>
-        <button class="dcard" type="button" style="--acc:#c6ff00" data-district="9"><span class="num">09 / 09</span><h3>MISC</h3><div class="dist">Glitch Bazaar</div><div class="crew">Guide · <b>Rebecca</b></div><span class="go">Walk it ↑</span></button>
+        <article class="dcard" style="--acc:#00e5ff"><span class="dart"><img src="assets/images/domain-cards/osint.webp" alt="OSINT domain card art" loading="lazy"><span class="dnum">01 / 09</span></span><span class="dbody"><span class="dname">OSINT</span><span class="dtag">Connect the dots</span><span class="dtags"><span>Geospatial</span><span>Recon</span><span>Metadata</span><span>Footprints</span></span><span class="dguide">Guide · Falco</span></span></article>
+        <article class="dcard" style="--acc:#ff2a6d"><span class="dart"><img src="assets/images/domain-cards/web.webp" alt="Web domain card art" loading="lazy"><span class="dnum">02 / 09</span></span><span class="dbody"><span class="dname">WEB</span><span class="dtag">Exploit the surface</span><span class="dtags"><span>SSRF</span><span>SQLi</span><span>XSS</span><span>OAuth</span></span><span class="dguide">Guide · Lucy</span></span></article>
+        <article class="dcard" style="--acc:#fcee0a"><span class="dart"><img src="assets/images/domain-cards/crypto.webp" alt="Crypto domain card art" loading="lazy"><span class="dnum">03 / 09</span></span><span class="dbody"><span class="dname">CRYPTO</span><span class="dtag">Break the ciphers</span><span class="dtags"><span>RSA</span><span>AES</span><span>ECC</span><span>Lattice</span></span><span class="dguide">Guide · Kiwi</span></span></article>
+        <article class="dcard" style="--acc:#7c4dff"><span class="dart"><img src="assets/images/domain-cards/forensics.webp" alt="Forensics domain card art" loading="lazy"><span class="dnum">04 / 09</span></span><span class="dbody"><span class="dname">FORENSICS</span><span class="dtag">Find the truth</span><span class="dtags"><span>Memory</span><span>PCAP</span><span>Artifacts</span><span>Logs</span></span><span class="dguide">Guide · Maine</span></span></article>
+        <article class="dcard" style="--acc:#00ffb3"><span class="dart"><img src="assets/images/domain-cards/reverse.webp" alt="Reverse domain card art" loading="lazy"><span class="dnum">05 / 09</span></span><span class="dbody"><span class="dname">REVERSE</span><span class="dtag">Peel back the code</span><span class="dtags"><span>Assembly</span><span>Decompile</span><span>Patching</span><span>Anti-Debug</span></span><span class="dguide">Guide · Pilar</span></span></article>
+        <article class="dcard" style="--acc:#ff7a00"><span class="dart"><img src="assets/images/domain-cards/pwn.webp" alt="Pwn domain card art" loading="lazy"><span class="dnum">06 / 09</span></span><span class="dbody"><span class="dname">PWN</span><span class="dtag">Take control</span><span class="dtags"><span>Overflow</span><span>ROP</span><span>Heap</span><span>ASLR</span></span><span class="dguide">Guide · David</span></span></article>
+        <article class="dcard" style="--acc:#ff4dd8"><span class="dart"><img src="assets/images/characters/dorio.webp" alt="Steganography guide Dorio" loading="lazy"><span class="dnum">07 / 09</span></span><span class="dbody"><span class="dname">STEGO</span><span class="dtag">Hidden in plain sight</span><span class="dtags"><span>LSB</span><span>Pixels</span><span>Audio</span><span>Metadata</span></span><span class="dguide">Guide · Dorio</span></span></article>
+        <article class="dcard" style="--acc:#4dc3ff"><span class="dart"><img src="assets/images/characters/adam-smasher.webp" alt="AI Security guide Adam Smasher" loading="lazy"><span class="dnum">08 / 09</span></span><span class="dbody"><span class="dname">AI SEC</span><span class="dtag">Jailbreak the machine</span><span class="dtags"><span>Injection</span><span>Jailbreak</span><span>Models</span><span>Data</span></span><span class="dguide">Guide · Smasher</span></span></article>
+        <article class="dcard" style="--acc:#c6ff00"><span class="dart"><img src="assets/images/domain-cards/misc.webp" alt="Misc domain card art" loading="lazy"><span class="dnum">09 / 09</span></span><span class="dbody"><span class="dname">MISC</span><span class="dtag">Expect the unexpected</span><span class="dtags"><span>Hardware</span><span>Radio</span><span>Esoteric</span><span>Wildcards</span></span><span class="dguide">Guide · Rebecca</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="sec" id="event" style="--acc:#fcee0a">
     <div class="sec-inner">
-      <div class="sec-kicker">03 // Event</div>
-      <h2>The <span>Run</span></h2>
-      <div class="timeline">
-        <div class="titem"><div class="when">Now</div><h3>Registration Open</h3><p>Free on CTF7.</p></div>
-        <div class="titem"><div class="when">22 Jan 2027</div><h3>Registration Closes</h3><p>Last call, choom.</p></div>
-        <div class="titem"><div class="when">23 Jan · 10 AM</div><h3>CTF Starts</h3><p>24 hours. 9 domains.</p></div>
-        <div class="titem"><div class="when">24 Jan · 10 AM</div><h3>CTF Ends</h3><p>Results on CTF7.</p></div>
+      <div class="run-head">
+        <div class="sec-kicker">04 // Event</div>
+        <div class="run-badge"><i aria-hidden="true"></i>24-Hour Timeframe</div>
+        <h2 class="run">The <span>Run</span></h2>
+        <div class="run-filters" role="group" aria-label="Filter event phases">
+          <button class="run-filter on" type="button" data-filter="all" aria-pressed="true">All Phases</button>
+          <button class="run-filter" type="button" data-filter="registration" aria-pressed="false">Registration</button>
+          <button class="run-filter" type="button" data-filter="run" aria-pressed="false">The Run</button>
+          <button class="run-filter" type="button" data-filter="results" aria-pressed="false">Results</button>
+        </div>
+      </div>
+      <div class="run-timeline">
+        <article class="run-row left" data-cat="registration" style="--acc:#00e5ff">
+          <div class="run-slot"><div class="run-card">
+            <div class="phase-top"><span>Phase // 01</span><span class="phase-pill">● Active now</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg></span><h3><span>Registration</span> Opens</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Open now</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Free on CTF7</span></div>
+            <p class="run-note">Teams of 1–5. Solo runners welcome.</p>
+          </div></div>
+          <div class="run-node" aria-hidden="true">01</div>
+        </article>
+        <article class="run-row right" data-cat="registration" style="--acc:#fcee0a">
+          <div class="run-slot"><div class="run-card">
+            <div class="phase-top"><span>Phase // 02</span><span class="phase-pill">● Last call</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3><span>Registration</span> Closes</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>22 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Last call, choom</span></div>
+            <p class="run-note">No entry fee — just lock your team in.</p>
+          </div></div>
+          <div class="run-node" aria-hidden="true">02</div>
+        </article>
+        <article class="run-row left" data-cat="run" style="--acc:#ff2a6d">
+          <div class="run-slot"><div class="run-card">
+            <div class="phase-top"><span>Phase // 03</span><span class="phase-pill">● Critical window</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h12l-3 4 3 4H5"/></svg></span><h3><span>CTF</span> Starts</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>23 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST</span></div>
+            <p class="run-note">24 hours · 9 domains · hybrid online + offline.</p>
+          </div></div>
+          <div class="run-node" aria-hidden="true">03</div>
+        </article>
+        <article class="run-row right" data-cat="run results" style="--acc:#00ffb3">
+          <div class="run-slot"><div class="run-card">
+            <div class="phase-top"><span>Phase // 04</span><span class="phase-pill">● Results</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a1 1 0 0 0-1 1c0 2 1.8 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.8 3.5-4 3.5"/></svg></span><h3><span>CTF</span> Ends</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>24 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST</span></div>
+            <p class="run-note">Results on CTF7. ₹15,000 online prize pool.</p>
+          </div></div>
+          <div class="run-node" aria-hidden="true">04</div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="sec" id="prizes" style="--acc:#00ffb3">
     <div class="sec-inner">
-      <div class="sec-kicker">04 // Prizes</div>
-      <h2>Online <span>Prize Pool</span></h2>
-      <div class="prize-big">₹15,000</div>
-      <p class="lead">Exact split announced on CTF7.</p>
+      <div class="sec-kicker">05 // Prizes</div>
+      <h2>Prize <span>Pools</span></h2>
+      <div class="pool-grid">
+        <div class="pool">
+          <div class="pool-label">Online Prize Pool</div>
+          <div class="prize-big">₹15,000</div>
+          <p>Exact split announced on CTF7.</p>
+        </div>
+        <div class="pool offline">
+          <div class="pool-label">Offline Prize Pool · Tentative</div>
+          <div class="prize-big">₹20,000</div>
+          <p>₹20,000 offline prize pool (tentative).</p>
+        </div>
+      </div>
       <div class="cta">
         <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register free →</a>
       </div>
@@ -141,20 +244,20 @@
 
   <section class="sec" id="sponsors" style="--acc:#7c4dff">
     <div class="sec-inner">
-      <div class="sec-kicker">05 // Sponsors</div>
+      <div class="sec-kicker">06 // Sponsors</div>
       <h2>Backed <span>By</span></h2>
       <div class="sponsor-grid">
-        <div class="scard"><div class="role">Organiser</div><div class="name">OWASP Student Chapter PCCoE</div></div>
-        <div class="scard"><div class="role">Supported By</div><div class="name">State Street</div></div>
-        <div class="scard"><div class="role">Supported By</div><div class="name">TrustLab IITB</div></div>
-        <div class="scard"><div class="role">Supported By</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
+        <div class="scard"><div class="logo-plate dark"><img class="owasp-dark" src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div><div class="role">Organiser</div><div class="name">OWASP Student Chapter PCCoE</div></div>
+        <div class="scard"><div class="logo-plate dark"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></div><div class="role">Sponsor</div><div class="name">IIT Bombay Trust Lab</div></div>
+        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></div><div class="role">Sponsor</div><div class="name">State Street</div></div>
+        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/pccoe.png" alt="PCCOE logo — PCET's Pimpri Chinchwad College of Engineering"></div><div class="role">Supported By</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="faq" style="--acc:#ff7a00">
     <div class="sec-inner">
-      <div class="sec-kicker">06 // FAQ</div>
+      <div class="sec-kicker">07 // FAQ</div>
       <h2>Quick <span>Answers</span></h2>
       <div class="faq-list">
         <details><summary>Team size?</summary><div class="ans">1–5 members. Solo runners welcome.</div></details>
@@ -182,5 +285,6 @@
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/run-filters.js"></script>
 </body>
 </html>

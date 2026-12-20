@@ -2,7 +2,8 @@
 
 Scroll-through Night City website for QuestCon CTF 2027 (OWASP Student Chapter PCCoE,
 supported by State Street & TrustLab IITB). Hybrid (online + offline), 23–24 Jan 2027,
-9 domains, ₹15,000 online prize pool, teams of 1–5, free registration on CTF7.
+9 domains, ₹15,000 online prize pool plus a ₹20,000 tentative offline
+prize pool, teams of 1–5, free registration on CTF7.
 
 This is the multi-file version of the site that was previously deployed as one
 self-contained `index.html`. Same design, content and behaviour — just split into
@@ -12,27 +13,53 @@ proper files so it is easier to maintain and extend with a backend later.
 
 ```
 questcon-project/
-├── index.html                  # Page markup (tabs, hero, districts, sections)
+├── index.html                  # Page markup (tabs, hero, crew, domains, sections)
 ├── css/
 │   └── style.css               # All site styles
 ├── js/
-│   ├── main.js                 # Site logic: scroll walk, districts, nav, FAQ
+│   ├── entry.js                # Pre-paint fly-in entry guard (loaded in <head>)
+│   ├── skip-entry.js           # Skip-entry handler (works before main.js loads)
+│   ├── main.js                 # Site logic: 8-stop event-detail scroll walk
+│   │                           # (split character card / written detail), nav, FAQ
+│   ├── run-filters.js          # THE RUN phase-timeline filter pills
 │   └── vendor/
 │       └── three.min.js        # Three.js bundle (library + addons, MIT licensed)
 ├── assets/
 │   ├── favicon.svg
 │   └── images/
 │       ├── night-city.webp     # Detailed anime Night City street background
-│       └── characters/         # One portrait per district guide
-│           ├── falco.webp          (OSINT)
-│           ├── lucy.webp           (Web Security)
-│           ├── kiwi.webp           (Cryptography)
-│           ├── maine.webp          (Forensics)
-│           ├── pilar.webp          (Reverse Engineering)
-│           ├── david-martinez.webp (Binary Exploitation)
-│           ├── dorio.webp          (Steganography)
-│           ├── adam-smasher.webp   (AI Security)
-│           └── rebecca.webp        (MISC)
+│       ├── characters/         # One portrait per district guide
+│       │   ├── falco.webp          (OSINT)
+│       │   ├── lucy.webp           (Web Security)
+│       │   ├── kiwi.webp           (Cryptography)
+│       │   ├── maine.webp          (Forensics)
+│       │   ├── pilar.webp          (Reverse Engineering)
+│       │   ├── david-martinez.webp (Binary Exploitation)
+│       │   ├── dorio.webp          (Steganography)
+│       │   ├── adam-smasher.webp   (AI Security)
+│       │   ├── rebecca.webp        (MISC)
+│       │   ├── david-martinez-cutout.webp  # Outline character cut-outs
+│       │   ├── lucy-cutout.webp            # (crew section + scroll walk;
+│       │   ├── kiwi-cutout.webp            #  transparent-background WebP)
+│       │   ├── maine-cutout.webp
+│       │   ├── dorio-cutout.webp
+│       │   ├── falco-cutout.webp
+│       │   ├── pilar-cutout.webp
+│       │   └── rebecca-cutout.webp
+│       ├── domain-cards/       # Domain card artwork
+│       │   ├── osint.webp
+│       │   ├── web.webp
+│       │   ├── crypto.webp
+│       │   ├── forensics.webp
+│       │   ├── reverse.webp
+│       │   ├── pwn.webp
+│       │   └── misc.webp
+│       └── logos/              # Organiser / sponsor logos
+│           ├── owasp-pccoe.png    # OWASP PCCOE logo (top-left nav + Backed By)
+│           ├── state-street.jpg   # Hero sponsor plate + Backed By card
+│           ├── iitb-trustlab.png  # Official white IIT Bombay Trust Lab logo
+│           │                      # (hero sponsor plate + Backed By card)
+│           └── pccoe.png          # Correct PCCOE college logo
 ├── api/
 │   └── README.md               # Backend plan / placeholder (no backend yet)
 ├── package.json                # `npm start` runs a local static server
