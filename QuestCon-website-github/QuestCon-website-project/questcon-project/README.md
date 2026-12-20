@@ -13,14 +13,18 @@ proper files so it is easier to maintain and extend with a backend later.
 
 ```
 questcon-project/
-├── index.html                  # Page markup (tabs, hero, crew, domains, sections)
+├── index.html                  # Page markup (tabs, hero, domains, sections)
 ├── css/
-│   └── style.css               # All site styles
+│   ├── style.css               # Site styles
+│   └── city-entry.css          # Arpita's cinematic city-entry intro styles
+│                               # (+ small app-shell safe-area glue)
 ├── js/
-│   ├── entry.js                # Pre-paint fly-in entry guard (loaded in <head>)
-│   ├── skip-entry.js           # Skip-entry handler (works before main.js loads)
+│   ├── city-entry.js           # Arpita's cinematic 3D city-entry intro:
+│   │                           # pixel corridor, live countdown, zoom
+│   │                           # descend into the hero, Skip Intro
 │   ├── main.js                 # Site logic: 8-stop event-detail scroll walk
-│   │                           # (split character card / written detail), nav, FAQ
+│   │                           # (split character card / written detail), 3D
+│   │                           # character cut-out parallax/tilt, nav, FAQ
 │   ├── run-filters.js          # THE RUN phase-timeline filter pills
 │   └── vendor/
 │       └── three.min.js        # Three.js bundle (library + addons, MIT licensed)
@@ -39,7 +43,7 @@ questcon-project/
 │       │   ├── adam-smasher.webp   (AI Security)
 │       │   ├── rebecca.webp        (MISC)
 │       │   ├── david-martinez-cutout.webp  # Outline character cut-outs
-│       │   ├── lucy-cutout.webp            # (crew section + scroll walk;
+│       │   ├── lucy-cutout.webp            # (scroll walk;
 │       │   ├── kiwi-cutout.webp            #  transparent-background WebP)
 │       │   ├── maine-cutout.webp
 │       │   ├── dorio-cutout.webp
@@ -56,9 +60,9 @@ questcon-project/
 │       │   └── misc.webp
 │       └── logos/              # Organiser / sponsor logos
 │           ├── owasp-pccoe.png    # OWASP PCCOE logo (top-left nav + Backed By)
-│           ├── state-street.jpg   # Hero sponsor plate + Backed By card
+│           ├── state-street.jpg   # Intro + hero sponsor plate + Backed By
 │           ├── iitb-trustlab.png  # Official white IIT Bombay Trust Lab logo
-│           │                      # (hero sponsor plate + Backed By card)
+│           │                      # (intro + hero plate + Backed By card)
 │           └── pccoe.png          # Correct PCCOE college logo
 ├── api/
 │   └── README.md               # Backend plan / placeholder (no backend yet)

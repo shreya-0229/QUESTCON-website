@@ -112,7 +112,7 @@
     letter-spacing:.08em; font-size:.95rem; cursor:pointer; padding:.4rem .2rem; }
   .next-link:hover{ color:var(--yellow); }
   @media (max-width:760px){
-    .card{ top:auto; bottom:calc(4.6rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    .card{ top:auto; bottom:calc(5.7rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
       left:.8rem; right:.8rem; width:auto; transform:translateY(1.6rem); padding:1rem 1.05rem .95rem; }
     .card.left,.card.right{ left:.8rem; right:.8rem; transform:translateY(1.6rem); }
     .card.on{ transform:translateY(0); }
@@ -319,39 +319,8 @@
   }
   #err{ position:fixed; inset:auto 1rem 5rem 1rem; z-index:60; background:#2a0a12; border:1px solid var(--magenta);
     color:#ffd7e2; padding:.8rem 1rem; font-family:"Share Tech Mono",monospace; font-size:.8rem; display:none; }
-  /* ---------- fly-in entry ---------- */
-  #entry{ display:none; position:fixed; inset:0; z-index:40; pointer-events:auto; touch-action:none;
-    background:radial-gradient(ellipse 64% 60% at 50% 46%, transparent 26%, rgba(2,3,10,.74) 66%, rgba(2,3,10,.98) 100%);
-    transition:opacity .3s ease; }
-  #skipEntry{ display:none; position:fixed; z-index:61; cursor:pointer;
-    right:clamp(.9rem,3vw,2rem);
-    bottom:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    font-family:"Share Tech Mono",monospace; letter-spacing:.26em; font-size:.7rem; text-transform:uppercase;
-    color:#fff; background:rgba(6,8,20,.72); border:1px solid var(--line); padding:.7rem 1.1rem;
-    backdrop-filter:blur(8px);
-    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
-  #skipEntry:hover{ color:var(--yellow); border-color:var(--yellow); }
-  html.entry-pending #entry{ display:block; }
-  html.entry-pending #skipEntry{ display:block; }
-  /* hold the page at the hero while the entry runs, so a stray scroll
-     gesture can't skip past it or scroll away underneath it */
-  html.entry-pending, html.entry-pending body, body.entrying{ overflow:hidden; }
-  /* start far away: Night City is a small glowing rectangle in the dark,
-     then the fly-in zooms it up to fill the screen */
-  html.entry-pending #citybg{ transform:scale(.34); filter:brightness(.5); }
-  html.entry-pending #hero .presents, html.entry-pending #hero h1,
-  html.entry-pending #hero .sub, html.entry-pending #hero .tag, html.entry-pending #hero .cta,
-  html.entry-pending #socials, html.entry-pending #rail, html.entry-pending #hud,
-  html.entry-pending #walkbtns{ opacity:0 !important; visibility:hidden !important; }
-  html.entry-pending #socials, body.entrying #socials{ display:none !important; }
-  body.entrying #socials, body.entrying #rail, body.entrying #hud, body.entrying #walkbtns{
-    opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
   #rail,#hud,#walkbtns{ transition:opacity .45s ease; }
-  #hero h1.glitching{ animation:titleGlitch .38s steps(2,end) 1; }
-  @keyframes titleGlitch{
-    0%{ translate:0 0; } 18%{ translate:-7px 2px; } 36%{ translate:6px -3px; }
-    54%{ translate:-4px -1px; } 72%{ translate:3px 2px; } 100%{ translate:0 0; } }
-  @media (prefers-reduced-motion: reduce){ .card,#finale,.character{ transition:none; } .character.on .char-frame{ animation:none; } #hero h1.glitching{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .card,#finale,.character{ transition:none; } .character.on .char-frame{ animation:none; } }
   @media (max-width:640px){
     #hud{ display:none; }
     #walkbtns{ display:none; }
@@ -454,27 +423,59 @@
     .crew-info{ padding:1.1rem 1.05rem 1.25rem; }
   }
 
-  /* ---------- domain cards (framed art, tagline, chips) ---------- */
-  .dcard{ padding:0; overflow:hidden; display:flex; flex-direction:column; cursor:default; }
-  .dart{ position:relative; display:block; aspect-ratio:4/3.1; overflow:hidden;
-    border-bottom:1px solid color-mix(in srgb,var(--acc) 60%,transparent); }
-  .dart img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block;
-    transition:transform .35s ease; }
-  .dcard:hover .dart img{ transform:scale(1.05); }
-  .dnum{ position:absolute; top:.6rem; right:.6rem; font-family:"Share Tech Mono",monospace;
-    font-size:.64rem; letter-spacing:.2em; color:#05060f; background:var(--acc); padding:.24rem .45rem; }
-  .dbody{ display:flex; flex-direction:column; gap:.28rem; padding:1rem 1.1rem 1.05rem; }
-  .dname{ font-family:"Orbitron",sans-serif; font-weight:900; text-transform:uppercase;
-    font-size:clamp(1.5rem,3vw,1.9rem); line-height:1; letter-spacing:.04em; color:#fff;
-    text-shadow:2px 0 rgba(255,42,109,.65),-2px 0 rgba(0,229,255,.55),0 0 18px color-mix(in srgb,var(--acc) 45%,transparent); }
+  /* ---------- domain cards: quiet side thumbnail, domain info leads ----------
+     The walk and Crew already carry the characters at full size, so here the
+     art shrinks to a muted duotone strip and the name, tagline and tags do
+     the talking. Guide credit sits small at the foot of each card. */
+  .domain-grid{ gap:1rem; margin-top:2rem; }
+  .dcard{ padding:0; overflow:hidden; display:grid; cursor:default;
+    grid-template-columns:5.75rem minmax(0,1fr); min-height:11.75rem;
+    background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 8%,rgba(6,8,20,.92)),rgba(6,8,20,.92) 58%);
+    border:1px solid color-mix(in srgb,var(--acc) 34%,transparent);
+    border-top:2px solid var(--acc); }
+  .dcard:hover{ transform:none;
+    background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 13%,rgba(6,8,20,.94)),rgba(6,8,20,.94) 58%);
+    border-color:color-mix(in srgb,var(--acc) 58%,transparent); border-top-color:var(--acc); }
+  .dart{ position:relative; display:block; overflow:hidden; min-height:100%;
+    border-right:1px solid color-mix(in srgb,var(--acc) 42%,transparent); }
+  .dart img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    object-position:center 20%; display:block;
+    filter:grayscale(.55) saturate(.65) brightness(.6) contrast(1.06);
+    transition:transform .45s ease, filter .45s ease; }
+  .dart::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to right,transparent 52%,rgba(4,5,16,.55)),
+               linear-gradient(180deg,color-mix(in srgb,var(--acc) 24%,transparent),rgba(4,5,16,.62)); }
+  .dcard:hover .dart img{ transform:scale(1.04);
+    filter:grayscale(.3) saturate(.85) brightness(.72) contrast(1.06); }
+  .dnum{ position:absolute; z-index:2; left:50%; bottom:.55rem; transform:translateX(-50%);
+    white-space:nowrap; font-family:"Share Tech Mono",monospace;
+    font-size:.6rem; letter-spacing:.18em; color:var(--acc);
+    background:rgba(4,5,16,.82); border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);
+    padding:.22rem .42rem; }
+  .dbody{ display:flex; flex-direction:column; gap:.3rem; min-width:0;
+    padding:1.1rem 1.15rem 1rem; }
+  .dname{ font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:clamp(1.85rem,3vw,2.2rem); line-height:.92; letter-spacing:.03em; color:#fff;
+    white-space:nowrap;
+    transform:rotate(-1.2deg); transform-origin:left center;
+    text-shadow:2px 0 rgba(255,42,109,.5),-2px 0 rgba(0,229,255,.4),
+                0 0 18px color-mix(in srgb,var(--acc) 38%,transparent); }
   .dtag{ font-family:"Orbitron",sans-serif; font-weight:700; text-transform:uppercase;
-    letter-spacing:.14em; font-size:.74rem; color:var(--yellow); }
-  .dtags{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.55rem; }
-  .dtags span{ font-family:"Share Tech Mono",monospace; font-size:.66rem; letter-spacing:.08em;
-    color:#d6dcf7; border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);
-    padding:.3rem .55rem; background:color-mix(in srgb,var(--acc) 10%,transparent); }
-  .dguide{ margin-top:.65rem; font-family:"Share Tech Mono",monospace; letter-spacing:.18em;
-    font-size:.64rem; color:var(--acc); text-transform:uppercase; }
+    letter-spacing:.15em; font-size:.78rem; color:var(--yellow); }
+  .dtags{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.7rem; }
+  .dtags span{ font-family:"Share Tech Mono",monospace; font-size:.72rem; letter-spacing:.06em;
+    color:#eef2ff; border:1px solid color-mix(in srgb,var(--acc) 62%,transparent);
+    padding:.42rem .62rem; background:color-mix(in srgb,var(--acc) 13%,transparent); }
+  .dguide{ margin-top:auto; padding-top:.8rem;
+    border-top:1px solid color-mix(in srgb,var(--acc) 26%,transparent);
+    font-family:"Share Tech Mono",monospace; letter-spacing:.18em;
+    font-size:.62rem; color:#a7b0d8; text-transform:uppercase; }
+  @media (max-width:640px){
+    .dcard{ grid-template-columns:4.75rem minmax(0,1fr); min-height:10.75rem; }
+    .dbody{ padding:1rem 1rem .9rem; }
+    .dname{ font-size:1.8rem; }
+    .dtags span{ font-size:.68rem; padding:.38rem .55rem; }
+  }
   @media (prefers-reduced-motion: reduce){ .dart img{ transition:none; } .dcard:hover .dart img{ transform:none; } }
 
   /* ---------- event phase cards ---------- */
@@ -533,7 +534,6 @@
   .logo-plate.dark{ background:#070818; border:1px solid rgba(252,238,10,.55); }
   #hero .sponsor-plate.statestreet{ flex:1 1 0; filter:drop-shadow(0 0 10px rgba(0,229,255,.45)); }
   #hero .sponsor-plate img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
-  html.entry-pending #hero .hero-sponsors{ opacity:0 !important; visibility:hidden !important; }
   @media (max-width:640px){
     #hero .hero-sponsors{ margin-top:1.25rem; }
     #hero .sponsor-plate{ height:2.9rem; padding:.45rem .6rem; }
@@ -726,3 +726,159 @@
     .run-date{ font-size:.7rem; gap:.45rem .8rem; }
   }
   @media (prefers-reduced-motion: reduce){ .run-row.pop{ animation:none; } }
+
+  /* ---------- 3D depth for the outline cut-outs (walk + crew) ----------
+     Same cut-out style as the Lucy stop — no square card returns. Depth is
+     layered: dark silhouette extrusions behind the art, a neon halo disc, a
+     soft ground shadow, a gentle float, and on desktop a mouse/scroll
+     parallax driven by --mx/--my/--lean/--depth from JS. Phones (coarse
+     pointer, vars stay 0) get float + shadow only. */
+  .character{ perspective:1150px; --mx:0; --my:0; --lean:0; --depth:0; }
+  .character .char-frame{ transform-style:preserve-3d; will-change:transform; }
+  .character.on .char-frame{ animation:charFloat3d 5.2s ease-in-out infinite; }
+  @keyframes charFloat3d{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-.55rem); } }
+  /* neon halo disc floating behind the character */
+  .character .char-frame::before{ display:block; content:""; position:absolute; z-index:0;
+    pointer-events:none; inset:5% -9% 1%; border:0; clip-path:none; border-radius:50%;
+    background:radial-gradient(ellipse 62% 58% at 50% 46%,
+      color-mix(in srgb,var(--accent,var(--cyan)) 34%,transparent) 0%,
+      color-mix(in srgb,var(--accent,var(--cyan)) 14%,transparent) 46%, transparent 72%);
+    filter:blur(6px); opacity:.9;
+    transform:translate3d(calc(var(--mx)*-22px),calc(var(--my)*-14px),-70px) scale(1.05); }
+  /* light sheen that follows the pointer; elliptical, so no box edge shows */
+  .character .char-frame::after{ display:block; content:""; position:absolute; inset:0; z-index:3;
+    pointer-events:none; opacity:1; mix-blend-mode:screen;
+    background:radial-gradient(ellipse 55% 42% at calc(50% + var(--mx)*18%) calc(30% + var(--my)*14%),
+      rgba(255,255,255,.15), rgba(255,255,255,.04) 45%, transparent 70%); }
+  .character .char-frame img{ position:relative; z-index:2; will-change:transform;
+    transform:translate3d(calc(var(--mx)*16px + var(--lean)*-34px),calc(var(--my)*11px),70px)
+      rotateY(calc(var(--mx)*-10deg + var(--lean)*16deg)) rotateX(calc(var(--my)*6deg))
+      scale(calc(1.045 - var(--depth)*.055));
+    filter:saturate(1.1) contrast(1.06)
+      drop-shadow(2px 0 0 var(--accent,var(--cyan)))
+      drop-shadow(-2px 0 0 var(--accent,var(--cyan)))
+      drop-shadow(0 2px 0 var(--accent,var(--cyan)))
+      drop-shadow(0 -2px 0 var(--accent,var(--cyan)))
+      drop-shadow(15px 21px 20px rgba(0,0,0,.62))
+      drop-shadow(0 0 26px color-mix(in srgb,var(--accent,var(--cyan)) 50%,transparent)); }
+  /* silhouette extrusions: offset copies of the same cut-out behind the art */
+  .character .char-frame img.char-ghost{ position:absolute; inset:0; width:100%; height:100%;
+    z-index:1; pointer-events:none; }
+  .character .char-frame img.ghost-back{ opacity:.62;
+    transform:translate3d(calc(var(--mx)*7px + var(--lean)*-16px - 17px),calc(var(--my)*5px + 13px),0) scale(1.055);
+    filter:brightness(0) blur(3px)
+      drop-shadow(0 0 20px color-mix(in srgb,var(--accent,var(--cyan)) 65%,transparent)); }
+  .character .char-frame img.ghost-rim{ opacity:.38;
+    transform:translate3d(calc(var(--mx)*10px + var(--lean)*-22px + 13px),calc(var(--my)*7px - 8px),30px) scale(1.05);
+    filter:brightness(0) blur(1.5px)
+      drop-shadow(3px 0 0 var(--accent,var(--cyan))) drop-shadow(-3px 0 0 var(--accent,var(--cyan)))
+      drop-shadow(0 3px 0 var(--accent,var(--cyan))) drop-shadow(0 -3px 0 var(--accent,var(--cyan))); }
+  /* labels ride on their own depth plane, drifting against the art */
+  .char-name{ z-index:5;
+    transform:translateX(-50%) translate3d(calc(var(--mx)*-9px),calc(var(--my)*-6px),90px) rotate(-2deg);
+    text-shadow:2px 2px 0 color-mix(in srgb,var(--accent,var(--cyan)) 75%,#000),
+      4px 4px 0 rgba(0,0,0,.55), -2px 0 rgba(0,229,255,.45),
+      0 0 22px color-mix(in srgb,var(--accent,var(--cyan)) 65%,transparent),
+      0 6px 18px rgba(0,0,0,.8); }
+  .char-index{ transform:translate3d(calc(var(--mx)*-12px),calc(var(--my)*-8px),80px);
+    box-shadow:6px 8px 18px rgba(0,0,0,.55),
+      0 0 18px color-mix(in srgb,var(--accent,var(--cyan)) 60%,transparent); }
+  .char-ep{ transform:translate3d(calc(var(--mx)*-7px),calc(var(--my)*-5px),80px);
+    text-shadow:0 0 18px color-mix(in srgb,var(--accent,var(--cyan)) 70%,transparent); }
+  /* soft ground shadow / neon reflection pool under the feet */
+  .char-base{ height:3.4rem; bottom:-1.5rem; z-index:0; opacity:.9; filter:blur(9px);
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 42%,
+      color-mix(in srgb,var(--accent,var(--cyan)) 55%,transparent) 62%, transparent 74%);
+    transform:translateX(calc(var(--mx)*-20px + var(--lean)*22px)) scaleX(calc(1 - var(--depth)*.08)); }
+  /* panel keeps its place; a deep cast shadow separates it from the street */
+  .character .char-info{ box-shadow:26px 30px 55px rgba(0,0,0,.58),
+    0 0 36px color-mix(in srgb,var(--accent,var(--cyan)) 20%,transparent); }
+  .character.flip .char-info{ box-shadow:-26px 30px 55px rgba(0,0,0,.58),
+    0 0 36px color-mix(in srgb,var(--accent,var(--cyan)) 20%,transparent); }
+
+  /* crew cut-outs: same depth treatment, tilt follows the pointer per card */
+  .crew-card{ --mx:0; --my:0; perspective:1000px; }
+  .crew-art{ will-change:transform; transition:transform .4s ease-out;
+    transform:perspective(950px) rotateY(calc(var(--mx)*-8deg)) rotateX(calc(var(--my)*5deg))
+      translate3d(calc(var(--mx)*11px),calc(var(--my)*8px),0); }
+  .crew-art::before{ content:""; position:absolute; z-index:0; pointer-events:none;
+    inset:4% -4% 0; border-radius:50%;
+    background:radial-gradient(ellipse 62% 58% at 50% 46%,
+      color-mix(in srgb,var(--acc) 32%,transparent) 0%,
+      color-mix(in srgb,var(--acc) 13%,transparent) 46%, transparent 72%);
+    filter:blur(6px); }
+  .crew-art::after{ content:""; position:absolute; z-index:1; pointer-events:none;
+    left:14%; right:14%; bottom:1.5%; height:2.6rem; filter:blur(9px); opacity:.9;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 42%,
+      color-mix(in srgb,var(--acc) 55%,transparent) 62%, transparent 74%);
+    animation:crewShadow 5.2s ease-in-out infinite; }
+  @keyframes crewShadow{ 0%,100%{ transform:scaleX(1); opacity:.9; }
+    50%{ transform:scaleX(.86); opacity:.62; } }
+  .crew-art img{ z-index:2; will-change:transform;
+    animation:charFloat3d 5.2s ease-in-out infinite;
+    filter:saturate(1.1) contrast(1.06)
+      drop-shadow(2px 0 0 var(--acc)) drop-shadow(-2px 0 0 var(--acc))
+      drop-shadow(0 2px 0 var(--acc)) drop-shadow(0 -2px 0 var(--acc))
+      drop-shadow(13px 18px 18px rgba(0,0,0,.6))
+      drop-shadow(0 0 24px color-mix(in srgb,var(--acc) 50%,transparent)); }
+  .crew-card:nth-child(2) .crew-art img,
+  .crew-card:nth-child(2) .crew-art::after{ animation-delay:-1.7s; }
+  .crew-card:nth-child(3) .crew-art img,
+  .crew-card:nth-child(3) .crew-art::after{ animation-delay:-3.4s; }
+  .crew-info{ box-shadow:22px 26px 50px rgba(0,0,0,.55),
+    0 0 32px color-mix(in srgb,var(--acc) 18%,transparent); }
+
+  @media (max-width:760px){
+    /* phones: float + ground shadow only, no pointer/scroll tilt */
+    .character .char-frame img{ transform:scale(1.03); }
+    .character .char-frame img.ghost-back{ transform:translate(-9px,7px) scale(1.04); }
+    .character .char-frame img.ghost-rim{ transform:translate(7px,-4px) scale(1.035); }
+    .char-base{ display:block; top:8.15rem; bottom:auto; height:1.7rem;
+      left:auto; right:3%; width:54%; transform:none; }
+    .character.flip .char-base{ left:3%; right:auto; }
+    .crew-art{ transform:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .character.on .char-frame,.crew-art img,.crew-art::after{ animation:none; }
+    .crew-art{ transition:none; transform:none; }
+  }
+
+  /* ---------- walk stops: smaller info box, far from the character ----------
+     Box hugs one edge of a wide stage, the cut-out hugs the other, and the
+     city street shows between them. The panel is capped narrow with tighter
+     padding and a smaller title so it reads as a stop sign, not a screen. */
+  .character{ width:min(88rem,calc(100vw - 9rem));
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(4.5rem,14vw,15rem); }
+  .character.flip{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .character .char-info{ width:min(25rem,100%); justify-self:start;
+    padding:1.35rem 1.5rem 1.3rem; }
+  .character.flip .char-info{ justify-self:end; }
+  .character .char-frame{ width:min(23rem,100%); justify-self:end; }
+  .character.flip .char-frame{ justify-self:start; }
+  .char-kicker{ letter-spacing:.24em; }
+  .char-info h2{ font-size:clamp(2rem,3.6vw,3.1rem); }
+  .char-district{ font-size:clamp(1.1rem,2vw,1.45rem); }
+  .char-info blockquote{ margin:.55rem 0 .85rem;
+    font-size:clamp(.95rem,1.6vw,1.08rem); }
+  .char-facts{ margin-bottom:.85rem; }
+  .char-info .btn-yellow{ padding:.6rem 1.1rem; font-size:.82rem; }
+  .char-base{ left:70%; right:1%; }
+  .character.flip .char-base{ left:1%; right:70%; }
+  @media (max-width:760px){
+    /* stacked, but diagonally apart: character one side, smaller box the
+       other, with clear street between them */
+    .character{ width:auto; grid-template-columns:1fr; gap:2.1rem; }
+    .character.flip{ grid-template-columns:1fr; }
+    .character .char-frame{ height:8.25rem; width:min(12rem,52vw); }
+    .character .char-info,.character.flip .char-info{
+      width:min(20.5rem,calc(100vw - 3rem)); align-self:auto;
+      padding:1rem 1.05rem 1.05rem; }
+    .character .char-info{ justify-self:start; }
+    .character.flip .char-info{ justify-self:end; }
+    .char-info h2{ font-size:clamp(1.45rem,6.5vw,1.8rem); }
+    .char-district{ font-size:1rem; }
+    .char-info blockquote{ margin:.4rem 0 .65rem; font-size:.88rem; }
+    .char-facts{ margin-bottom:.65rem; }
+    .char-base{ top:7.65rem; }
+  }

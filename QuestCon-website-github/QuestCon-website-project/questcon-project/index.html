@@ -4,22 +4,75 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon.svg" />
 <link rel="preload" as="image" href="assets/images/night-city.webp" />
-<script src="js/entry.js"></script>
+<script>
+/* Start at the top so the city-entry intro plays on every fresh open; a
+   deep link to a real section (#about, #faq, ...) keeps its position and
+   the entry script bypasses the intro for it. */
+(function(){try{
+  var known={about:1,domains:1,event:1,prizes:1,sponsors:1,faq:1};
+  if(!known[(location.hash||'').slice(1)]){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    window.scrollTo(0,0);
+  }
+}catch(e){}})();
+</script>
 <title>QuestCon '27 — Scroll to Walk Night City</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Road+Rage&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/city-entry.css" />
 </head>
-<body>
+<body class="ce-intro-active">
+<div id="city-entry-stage" aria-label="QuestCon 2027 Cinematic City Entry">
+  <div class="ce-backdrop" aria-hidden="true">
+    <div class="ce-sky"></div>
+    <div class="ce-vignette"></div>
+    <div class="ce-scanlines"></div>
+  </div>
+  <canvas class="ce-canvas" aria-hidden="true"></canvas>
+
+  <section class="ce-ch1" aria-label="QuestCon CTF 2027 City Entry">
+    <div class="ce-hero-card">
+      <h1 class="ce-title">
+        <span class="ce-title-main">QUESTCON</span>
+        <span class="ce-title-sub">CTF 2027</span>
+      </h1>
+      <div class="ce-countdown" aria-live="off"></div>
+      <div class="ce-sponsors" aria-label="Supported by IIT Bombay Trust Lab and State Street">
+        <div class="ce-sponsor-label">Supported by</div>
+        <div class="ce-sponsor-plates">
+          <span class="ce-sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></span>
+          <span class="ce-sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ce-bottom-bar">
+      <div class="ce-meta-group">
+        <div>
+          <span class="ce-meta-label">WINDOW</span>
+          <span class="ce-meta-val">10 AM &#8211; 10 AM (24H)</span>
+        </div>
+        <div>
+          <span class="ce-meta-label">MODE</span>
+          <span class="ce-meta-val">Hybrid // Online + Offline</span>
+        </div>
+      </div>
+      <div class="ce-scroll-cue">
+        <span>SCROLL TO DESCEND</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <button class="ce-skip-btn" type="button" aria-label="Skip intro and enter Night City">Skip Intro &#8594;</button>
+</div>
 <img id="citybg" src="assets/images/night-city.webp" alt="" aria-hidden="true" fetchpriority="high" />
 <canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the QuestCon event details."></canvas>
 <div class="vignette"></div><div class="scan"></div>
-<div id="entry" aria-hidden="true"></div>
-<button id="skipEntry" type="button">Skip entry →</button>
-<script src="js/skip-entry.js"></script>
 <div id="err" role="alert"></div>
 
 <header>
@@ -27,7 +80,6 @@
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a class="tab on" href="#" data-tab="world">World</a>
     <a class="tab" href="#about" data-tab="about">About</a>
-    <a class="tab" href="#crew" data-tab="crew">Crew</a>
     <a class="tab" href="#domains" data-tab="domains">Domains</a>
     <a class="tab" href="#event" data-tab="event">Event</a>
     <a class="tab" href="#prizes" data-tab="prizes">Prizes</a>
@@ -89,6 +141,7 @@
   <button id="nextBtn" type="button" aria-label="Next stop">↓</button>
 </div>
 <div id="bar"></div>
+<div id="entry-spacer" aria-hidden="true"></div>
 <div id="spacer"></div>
 
 <main class="site">
@@ -108,48 +161,10 @@
     </div>
   </section>
 
-  <section class="sec" id="crew" style="--acc:#fcee0a">
-    <div class="sec-inner">
-      <div class="sec-kicker">02 // The Crew</div>
-      <h2>Meet the <span>Crew</span></h2>
-      <div class="crew-list">
-        <article class="crew-card" style="--acc:#fcee0a">
-          <div class="crew-art"><img src="assets/images/characters/david-martinez-cutout.webp" alt="David Martinez character outline cut-out" loading="lazy"></div>
-          <div class="crew-info">
-            <div class="crew-kicker">EP.01 // Built Different</div>
-            <h3>David Martinez</h3>
-            <div class="crew-role">Lead Runner · Speed &amp; Exploit</div>
-            <blockquote>&ldquo;Speed wins. Overflow it before the ICE even blinks.&rdquo;</blockquote>
-            <div class="crew-foot"><span class="tagchip">Binary Exploitation</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
-          </div>
-        </article>
-        <article class="crew-card" style="--acc:#00e5ff">
-          <div class="crew-art"><img src="assets/images/characters/lucy-cutout.webp" alt="Lucy character outline cut-out" loading="lazy"></div>
-          <div class="crew-info">
-            <div class="crew-kicker">EP.02 // Ghost in the ICE</div>
-            <h3>Lucyna Kushinada</h3>
-            <div class="crew-role">Netrunner · Shell &amp; API Breach</div>
-            <blockquote>&ldquo;Every wall has a seam. I find seams.&rdquo;</blockquote>
-            <div class="crew-foot"><span class="tagchip">Web Security</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
-          </div>
-        </article>
-        <article class="crew-card" style="--acc:#ff2a6d">
-          <div class="crew-art"><img src="assets/images/characters/maine-cutout.webp" alt="Maine character outline cut-out" loading="lazy"></div>
-          <div class="crew-info">
-            <div class="crew-kicker">EP.03 // Keep Running</div>
-            <h3>Maine</h3>
-            <div class="crew-role">Fixer · Strategy &amp; Command</div>
-            <blockquote>&ldquo;Nobody runs solo. We finish the gig together.&rdquo;</blockquote>
-            <div class="crew-foot"><span class="tagchip">Forensics</span><button class="next-link" type="button" data-section="domains">See domains ↓</button></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="domains" style="--acc:#ff2a6d">
     <div class="sec-inner">
-      <div class="sec-kicker">03 // Domains</div>
+      <div class="sec-kicker">02 // Domains</div>
       <h2>Pick Your <span>District</span></h2>
       <p class="lead">Nine districts. Pick your battlefield.</p>
       <div class="domain-grid">
@@ -160,7 +175,7 @@
         <article class="dcard" style="--acc:#00ffb3"><span class="dart"><img src="assets/images/domain-cards/reverse.webp" alt="Reverse domain card art" loading="lazy"><span class="dnum">05 / 09</span></span><span class="dbody"><span class="dname">REVERSE</span><span class="dtag">Peel back the code</span><span class="dtags"><span>Assembly</span><span>Decompile</span><span>Patching</span><span>Anti-Debug</span></span><span class="dguide">Guide · Pilar</span></span></article>
         <article class="dcard" style="--acc:#ff7a00"><span class="dart"><img src="assets/images/domain-cards/pwn.webp" alt="Pwn domain card art" loading="lazy"><span class="dnum">06 / 09</span></span><span class="dbody"><span class="dname">PWN</span><span class="dtag">Take control</span><span class="dtags"><span>Overflow</span><span>ROP</span><span>Heap</span><span>ASLR</span></span><span class="dguide">Guide · David</span></span></article>
         <article class="dcard" style="--acc:#ff4dd8"><span class="dart"><img src="assets/images/characters/dorio.webp" alt="Steganography guide Dorio" loading="lazy"><span class="dnum">07 / 09</span></span><span class="dbody"><span class="dname">STEGO</span><span class="dtag">Hidden in plain sight</span><span class="dtags"><span>LSB</span><span>Pixels</span><span>Audio</span><span>Metadata</span></span><span class="dguide">Guide · Dorio</span></span></article>
-        <article class="dcard" style="--acc:#4dc3ff"><span class="dart"><img src="assets/images/characters/adam-smasher.webp" alt="AI Security guide Adam Smasher" loading="lazy"><span class="dnum">08 / 09</span></span><span class="dbody"><span class="dname">AI SEC</span><span class="dtag">Jailbreak the machine</span><span class="dtags"><span>Injection</span><span>Jailbreak</span><span>Models</span><span>Data</span></span><span class="dguide">Guide · Smasher</span></span></article>
+        <article class="dcard" style="--acc:#4dc3ff"><span class="dart"><img src="assets/images/characters/adam-smasher.webp" alt="AI Security guide Adam Smasher" loading="lazy"><span class="dnum">08 / 09</span></span><span class="dbody"><span class="dname">AI SEC</span><span class="dtag">Jailbreak the machine</span><span class="dtags"><span>Injection</span><span>Jailbreak</span><span>Models</span><span>Data</span></span><span class="dguide">Guide · Adam Smasher</span></span></article>
         <article class="dcard" style="--acc:#c6ff00"><span class="dart"><img src="assets/images/domain-cards/misc.webp" alt="Misc domain card art" loading="lazy"><span class="dnum">09 / 09</span></span><span class="dbody"><span class="dname">MISC</span><span class="dtag">Expect the unexpected</span><span class="dtags"><span>Hardware</span><span>Radio</span><span>Esoteric</span><span>Wildcards</span></span><span class="dguide">Guide · Rebecca</span></span></article>
       </div>
     </div>
@@ -169,7 +184,7 @@
   <section class="sec" id="event" style="--acc:#fcee0a">
     <div class="sec-inner">
       <div class="run-head">
-        <div class="sec-kicker">04 // Event</div>
+        <div class="sec-kicker">03 // Event</div>
         <div class="run-badge"><i aria-hidden="true"></i>24-Hour Timeframe</div>
         <h2 class="run">The <span>Run</span></h2>
         <div class="run-filters" role="group" aria-label="Filter event phases">
@@ -222,13 +237,13 @@
 
   <section class="sec" id="prizes" style="--acc:#00ffb3">
     <div class="sec-inner">
-      <div class="sec-kicker">05 // Prizes</div>
+      <div class="sec-kicker">04 // Prizes</div>
       <h2>Prize <span>Pools</span></h2>
       <div class="pool-grid">
         <div class="pool">
           <div class="pool-label">Online Prize Pool</div>
           <div class="prize-big">₹15,000</div>
-          <p>Exact split announced on CTF7.</p>
+          <p>Exact split will be announced on CTF7.</p>
         </div>
         <div class="pool offline">
           <div class="pool-label">Offline Prize Pool · Tentative</div>
@@ -244,24 +259,24 @@
 
   <section class="sec" id="sponsors" style="--acc:#7c4dff">
     <div class="sec-inner">
-      <div class="sec-kicker">06 // Sponsors</div>
+      <div class="sec-kicker">05 // Sponsors</div>
       <h2>Backed <span>By</span></h2>
       <div class="sponsor-grid">
         <div class="scard"><div class="logo-plate dark"><img class="owasp-dark" src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div><div class="role">Organiser</div><div class="name">OWASP Student Chapter PCCoE</div></div>
         <div class="scard"><div class="logo-plate dark"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></div><div class="role">Sponsor</div><div class="name">IIT Bombay Trust Lab</div></div>
         <div class="scard"><div class="logo-plate"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></div><div class="role">Sponsor</div><div class="name">State Street</div></div>
-        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/pccoe.png" alt="PCCOE logo — PCET's Pimpri Chinchwad College of Engineering"></div><div class="role">Supported By</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
+        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/pccoe.png" alt="PCCOE logo — PCET's Pimpri Chinchwad College of Engineering"></div><div class="role">Supported by</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="faq" style="--acc:#ff7a00">
     <div class="sec-inner">
-      <div class="sec-kicker">07 // FAQ</div>
+      <div class="sec-kicker">06 // FAQ</div>
       <h2>Quick <span>Answers</span></h2>
       <div class="faq-list">
         <details><summary>Team size?</summary><div class="ans">1–5 members. Solo runners welcome.</div></details>
-        <details><summary>Beginner friendly?</summary><div class="ans">Yes — beginners welcome.</div></details>
+        <details><summary>Beginner-friendly?</summary><div class="ans">Yes — beginners welcome.</div></details>
         <details><summary>Online or offline?</summary><div class="ans">Hybrid — online + offline.</div></details>
         <details><summary>Entry fee?</summary><div class="ans">Free. Register at <a href="https://questcon.ctf7.com/" target="_blank" rel="noopener">questcon.ctf7.com</a>.</div></details>
         <details><summary>Which platform?</summary><div class="ans">CTF7.</div></details>
@@ -284,6 +299,7 @@
 </main>
 
 <script src="js/vendor/three.min.js"></script>
+<script src="js/city-entry.js"></script>
 <script src="js/main.js"></script>
 <script src="js/run-filters.js"></script>
 </body>
