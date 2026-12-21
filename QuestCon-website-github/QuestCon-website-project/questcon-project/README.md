@@ -26,6 +26,8 @@ questcon-project/
 │   │                           # (split character card / written detail), 3D
 │   │                           # character cut-out parallax/tilt, nav, FAQ
 │   ├── run-filters.js          # THE RUN phase-timeline filter pills
+│   ├── contact.js              # Contact section: copy buttons + inquiry
+│   │                           # form POSTing to Google Apps Script
 │   └── vendor/
 │       └── three.min.js        # Three.js bundle (library + addons, MIT licensed)
 ├── assets/
@@ -65,7 +67,10 @@ questcon-project/
 │           │                      # (intro + hero plate + Backed By card)
 │           └── pccoe.png          # Correct PCCOE college logo
 ├── api/
-│   └── README.md               # Backend plan / placeholder (no backend yet)
+│   ├── contact-apps-script.gs  # Google Apps Script contact-form backend
+│   │                           # (Sheet + coordinator email; deployed
+│   │                           # separately in Google Apps Script)
+│   └── README.md               # Backend plan / placeholder
 ├── package.json                # `npm start` runs a local static server
 └── .gitignore
 ```
@@ -115,6 +120,9 @@ for cleanliness.
 
 ## Backend
 
-There is no backend yet — registration runs on CTF7
-(https://questcon.ctf7.com/). See [`api/README.md`](api/README.md) for where
-future backend code should go and ideas for endpoints when needed.
+Registration runs on CTF7 (https://questcon.ctf7.com/). The contact form
+POSTs to a chapter-owned Google Apps Script web app (source:
+[`api/contact-apps-script.gs`](api/contact-apps-script.gs); endpoint URL is
+`CONTACT_ENDPOINT` at the top of `js/contact.js`), which saves messages to a
+Google Sheet and emails the coordinators. See
+[`api/README.md`](api/README.md) for future backend ideas.

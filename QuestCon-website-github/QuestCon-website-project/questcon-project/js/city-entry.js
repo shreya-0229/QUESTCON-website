@@ -57,7 +57,7 @@
 
     function checkHashBypass() {
       var h = (window.location.hash || "").replace("#", "").toLowerCase();
-      return ["about", "domains", "event", "prizes", "sponsors", "faq"].indexOf(h) !== -1;
+      return ["about", "domains", "event", "prizes", "sponsors", "faq", "contact"].indexOf(h) !== -1;
     }
 
     function clearRevealFilters() {

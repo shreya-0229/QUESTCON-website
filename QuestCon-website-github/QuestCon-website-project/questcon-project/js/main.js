@@ -214,7 +214,7 @@ if(finePointer && !reducedMotion){
 function entryMax(){ return (window.__QuestConEntry&&window.__QuestConEntry.getEntryMax)?window.__QuestConEntry.getEntryMax():0; }
 function walkMax(){ return Math.max(1,spacerEl.offsetHeight-window.innerHeight); }
 var tabEls=Array.prototype.slice.call(document.querySelectorAll('nav.tabs a.tab'));
-var sectionIds=['about','domains','event','prizes','sponsors','faq'];
+var sectionIds=['about','domains','event','prizes','sponsors','faq','contact'];
 function setTab(id){
   tabEls.forEach(function(a){ a.classList.toggle('on',a.getAttribute('data-tab')===id); });
 }
