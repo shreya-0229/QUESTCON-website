@@ -27,7 +27,6 @@ DETAILS.forEach(function(d,i){
   figure.style.setProperty('--accent',d.color);
   figure.style.setProperty('--focus',d.focus);
   figure.setAttribute('aria-label',d.character+' presents '+d.label);
-  figure.style.display='none';
   figure.innerHTML='<div class="char-frame">'+
     '<img class="char-ghost ghost-back" src="'+d.image+'" alt="" aria-hidden="true" loading="eager" fetchpriority="low">'+
     '<img class="char-ghost ghost-rim" src="'+d.image+'" alt="" aria-hidden="true" loading="eager" fetchpriority="low">'+
@@ -104,22 +103,22 @@ DETAILS.forEach(function(d,i){
      reads as a distant neon arch behind the character instead of a huge
      thin frame slicing across the cut-out and info panel; scrolling to the
      next stop walks you through it */
-  var gateMat=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.5});
+  var gateMat=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.34});
   [-9.4,9.4].forEach(function(x){
     var pillar=new THREE.Mesh(new THREE.BoxGeometry(.18,11,.18),gateMat);
     pillar.position.set(x,5.5,z-9); scene.add(pillar);
   });
   var beam=new THREE.Mesh(new THREE.BoxGeometry(19,.18,.18),gateMat);
   beam.position.set(0,11,z-9); scene.add(beam);
-  var beam2=new THREE.Mesh(new THREE.BoxGeometry(19,.08,.08),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.45}));
+  var beam2=new THREE.Mesh(new THREE.BoxGeometry(19,.08,.08),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.28}));
   beam2.position.set(0,10.35,z-9); scene.add(beam2);
   /* vertical sign on the stop side */
   var sign=new THREE.Mesh(new THREE.PlaneGeometry(3.1,12.4),
-    new THREE.MeshBasicMaterial({map:signTex(d),transparent:true,opacity:.88,side:THREE.DoubleSide}));
+    new THREE.MeshBasicMaterial({map:signTex(d),transparent:true,opacity:.6,side:THREE.DoubleSide}));
   sign.position.set(side*12.4,8.6,z-2); sign.rotation.y=side*-0.32; scene.add(sign);
   var frame=new THREE.Mesh(new THREE.BoxGeometry(.18,12.8,.18),gateMat);
   frame.position.set(side*12.4,8.6,z-2.4); scene.add(frame);
-  var glow=glowSprite(d.color,13,.18); glow.position.set(side*12.4,8.6,z-.5); scene.add(glow);
+  var glow=glowSprite(d.color,13,.1); glow.position.set(side*12.4,8.6,z-.5); scene.add(glow);
   var lamp=new THREE.PointLight(col,1.5,42); lamp.position.set(side*6,7,z+3); scene.add(lamp);
   /* holo ring above gate */
   var ring=new THREE.Mesh(new THREE.TorusGeometry(1.6,.05,10,48),gateMat);
@@ -156,7 +155,7 @@ var PORTAL_Z=DISTRICT_Z(DETAILS.length-1)-46;
 var RAIN=900, rainPos=new Float32Array(RAIN*3);
 for(var ri=0;ri<RAIN;ri++){ rainPos[ri*3]=(Math.random()-.5)*70; rainPos[ri*3+1]=Math.random()*42; rainPos[ri*3+2]=50-Math.random()*380; }
 var rainGeo=new THREE.BufferGeometry(); rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
-var rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0x9fd8ff,size:.16,transparent:true,opacity:.65}));
+var rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0x9fd8ff,size:.16,transparent:true,opacity:.38}));
 scene.add(rain);
 var vehicles=[];
 for(var vi=0;vi<14;vi++){
@@ -177,7 +176,7 @@ var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var KEYS=[{p:[0,6.5,44],l:[0,9,-60]}];
 DETAILS.forEach(function(d,i){
   var side=i%2===0?-1:1;
-  KEYS.push({p:[side*-2.6,3.4,DISTRICT_Z(i)+24],l:[side*6.5,7.5,DISTRICT_Z(i)-4]});
+  KEYS.push({p:[side*-1.6,3.4,DISTRICT_Z(i)+24],l:[side*4.2,7.5,DISTRICT_Z(i)-4]});
 });
 KEYS.push({p:[0,5,PORTAL_Z+42],l:[0,12,PORTAL_Z]});
 function smooth(t){ return t*t*(3-2*t); }
@@ -186,7 +185,7 @@ function placeCamera(prog,time){
   var a=KEYS[idx], b=KEYS[idx+1];
   var px=a.p[0]+(b.p[0]-a.p[0])*t, py=a.p[1]+(b.p[1]-a.p[1])*t, pz=a.p[2]+(b.p[2]-a.p[2])*t;
   var lx=a.l[0]+(b.l[0]-a.l[0])*t, ly=a.l[1]+(b.l[1]-a.l[1])*t, lz=a.l[2]+(b.l[2]-a.l[2])*t;
-  var bob=reducedMotion?0:Math.sin(time*2.1)*0.09; /* walking head-bob */
+  var bob=reducedMotion?0:Math.sin(time*1.7)*0.035; /* gentle walking head-bob */
   camera.position.set(px,py+bob,pz);
   camera.lookAt(lx,ly,lz);
   streetGlow.position.set(px,9,pz-26);
@@ -249,26 +248,63 @@ function goSection(id){
   setTab(id);
 }
 window.goTo=goTo;
+/* Sequential walk fades: each stop fades fully out (by stop+0.42) before the
+   next fades in (from next-0.42 = stop+0.58), so hero/panels/finale never
+   overlap at any scroll position. Driven per-frame from shownProg. */
+var walkDim=document.getElementById('walkdim');
+function fadeStep(a,b,x){ var t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); }
+function stopOpacity(f,s){
+  /* hold each stop fully lit a little longer and finish the hand-off
+     sooner, so there is no long blank stretch between stops — still
+     strictly sequential: one stop is gone before the next appears */
+  if(f<s) return fadeStep(s-0.46,s-0.2,f);
+  return 1-fadeStep(s+0.2,s+0.46,f);
+}
+function applyWalkFade(f){
+  var heroO=stopOpacity(f,0), finaleO=stopOpacity(f,STOPS-1);
+  hero.style.opacity=heroO.toFixed(3);
+  hero.style.visibility=heroO>0.001?'visible':'hidden';
+  hero.style.transform='translateY('+(-(1-heroO)*24).toFixed(1)+'px) scale('+(1-(1-heroO)*0.015).toFixed(4)+')';
+  hero.inert=heroO<0.6;
+  finale.style.opacity=finaleO.toFixed(3);
+  finale.style.visibility=finaleO>0.001?'visible':'hidden';
+  finale.style.transform='translateY('+((1-finaleO)*20).toFixed(1)+'px)';
+  finale.inert=finaleO<0.6;
+  socials.style.opacity=finaleO.toFixed(3);
+  socials.style.visibility=finaleO>0.001?'visible':'hidden';
+  socials.style.pointerEvents=finaleO>0.6?'auto':'none';
+  socials.inert=finaleO<0.6;
+  characterEls.forEach(function(character,i){
+    var s=i+1, o=stopOpacity(f,s);
+    character.style.opacity=o.toFixed(3);
+    character.style.visibility=o>0.001?'visible':'hidden';
+    character.style.pointerEvents=o>0.6?'auto':'none';
+    character.style.setProperty('--rise',(Math.max(-1,Math.min(1,s-f))*18).toFixed(1)+'px');
+    character.inert=o<0.6;
+  });
+  /* walk-stop text panels (.char-info) live inside each character figure
+     above, so they fade with it; fade any .card panels the same way too */
+  cardEls.forEach(function(card,i){
+    var o=stopOpacity(f,i+1);
+    card.style.opacity=o.toFixed(3);
+    card.style.visibility=o>0.001?'visible':'hidden';
+    card.style.pointerEvents=o>0.6?'auto':'none';
+    card.inert=o<0.6;
+  });
+  if(walkDim){
+    var dimIn=fadeStep(0.25,0.75,f), dimOut=fadeStep(STOPS-1-0.65,STOPS-1-0.15,f);
+    walkDim.style.opacity=(0.8*dimIn*(1-0.55*dimOut)).toFixed(3);
+  }
+}
 function setActive(stop){
   if(stop===activeStop) return; activeStop=stop;
-  hero.style.opacity=stop===0?'1':'0'; hero.style.pointerEvents=stop===0?'':'none';
-  socials.classList.toggle('on',stop===0||stop===STOPS-1);
-  finale.style.display=stop===STOPS-1?'flex':'none';
-  finale.classList.toggle('on',stop===STOPS-1);
-  cardEls.forEach(function(c,i){
-    if(stop===i+1){ c.style.display=''; requestAnimationFrame(function(){ c.classList.add('on'); }); }
-    else { c.classList.remove('on'); c.style.display='none'; }
-  });
-  characterEls.forEach(function(character,i){
-    if(stop===i+1){ character.style.display=''; requestAnimationFrame(function(){ character.classList.add('on'); }); }
-    else { character.classList.remove('on'); character.style.display='none'; }
-  });
   railEls.forEach(function(b,i){ b.classList.toggle('on',stop===i+1); });
   if(stop===0){ hudNow.textContent='Night City'; hudCount.textContent='Scroll ↓'; }
   else if(stop===STOPS-1){ hudNow.textContent='The Portal'; hudCount.textContent='0'+DETAILS.length+' / 0'+DETAILS.length; }
   else { hudNow.textContent=DETAILS[stop-1].label; hudCount.textContent='0'+stop+' / 0'+DETAILS.length; }
 }
-document.getElementById('walkBtn').addEventListener('click',function(){ goTo(1); });
+var walkBtnEl=document.getElementById('walkBtn');
+if(walkBtnEl) walkBtnEl.addEventListener('click',function(){ goTo(1); });
 document.getElementById('againBtn').addEventListener('click',function(){ goTo(0); });
 document.getElementById('homeLink').addEventListener('click',function(e){ e.preventDefault(); goTo(0); });
 document.getElementById('prevBtn').addEventListener('click',function(){ goTo(Math.max(0,activeStop-1)); });
@@ -308,24 +344,44 @@ function resize(){
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize',function(){ resize(); readScroll(); });
-resize(); readScroll(); setActive(0);
+resize(); readScroll(); setActive(0); applyWalkFade(0);
 var clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate);
   try{
     var dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
-    shownProg+=(targetProg-shownProg)*Math.min(1,dt*4.5); /* buttery camera lag */
-    if(Math.abs(targetProg-shownProg)<0.0004) shownProg=targetProg;
+    if(reducedMotion) shownProg=targetProg;
+    /* exponential damping: same eased glide at any frame rate, no
+       jerky catch-up steps and no long swimmy lag behind the scroll */
+    else shownProg+=(targetProg-shownProg)*(1-Math.exp(-4.6*dt));
+    if(Math.abs(targetProg-shownProg)<0.0002) shownProg=targetProg;
     placeCamera(shownProg,t);
     /* anime street parallax: slow zoom toward the vanishing point + gentle
        side-pan per stop, so scrolling feels like walking down the road */
     var bf=shownProg*(STOPS-1), bidx=Math.min(Math.floor(bf),STOPS-2), bt=smooth(bf-bidx);
-    var panStops=[0,-1.1,1.1,-1.1,1.1,-1.1,1.1,-1.1,1.1,0];
+    var panStops=[0,-0.55,0.55,-0.55,0.55,-0.55,0.55,-0.55,0.55,0];
     var panX=panStops[bidx]+(panStops[bidx+1]-panStops[bidx])*bt;
-    var zoom=reducedMotion?1.08:(1.08+shownProg*0.38);
-    cityBg.style.transform='scale('+zoom.toFixed(4)+') translate('+(reducedMotion?0:panX).toFixed(3)+'%,'+(-shownProg*1.1).toFixed(3)+'%)';
+    /* zoom eases with the same curve as the camera instead of running
+       at constant speed against it, and travels less overall */
+    var zoom=reducedMotion?1.08:(1.08+smooth(shownProg)*0.3);
+    cityBg.style.transform='scale('+zoom.toFixed(4)+') translate('+(reducedMotion?0:panX).toFixed(3)+'%,'+(-smooth(shownProg)*0.6).toFixed(3)+'%)';
+    /* walk grading: while a stop is on screen the street drops back —
+       darker, desaturated, slightly soft — and the 3D neon layer fades
+       with it, so text sits on one calm, consistently graded backdrop.
+       Full brightness returns for the hero and the portal finale.
+       Quantised so the filter only repaints when it visibly changes. */
+    var walkF=shownProg*(STOPS-1);
+    var walkAmt=fadeStep(0.3,0.9,walkF)*(1-fadeStep(STOPS-1-0.65,STOPS-1-0.1,walkF));
+    var gradeKey=Math.round(walkAmt*50);
+    if(gradeKey!==animate._gradeKey){
+      animate._gradeKey=gradeKey;
+      var wa=gradeKey/50;
+      cityBg.style.filter=wa<0.01?'':'brightness('+(1-0.26*wa).toFixed(3)+') saturate('+(1-0.2*wa).toFixed(3)+') blur('+(1.8*wa).toFixed(2)+'px)';
+      canvas.style.opacity=(1-0.45*wa).toFixed(3);
+    }
     bar.style.width=(shownProg*100)+'%';
     setActive(Math.round(shownProg*(STOPS-1)));
+    applyWalkFade(shownProg*(STOPS-1));
     /* feed the active cut-out its 3D parallax: smoothed pointer position,
        scroll lean (tilt/slide while travelling between stops) and depth
        (slightly smaller until the stop settles). Desktop only. */

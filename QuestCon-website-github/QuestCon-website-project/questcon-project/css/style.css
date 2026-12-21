@@ -1,4 +1,4 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   :root{
     --yellow:#fcee0a; --cyan:#00e5ff; --magenta:#ff2a6d; --ink:#05060f;
     --panel:rgba(6,8,20,.82); --display:"Road Rage","Orbitron",sans-serif; --line:rgba(0,229,255,.35); --text:#eef2ff; --muted:#a7b0d8;
@@ -964,3 +964,122 @@
   .coord-row a.clink{ font-size:1rem; }
   .copy-btn{ padding:.5rem .6rem; }
 }
+
+/* ---------- Suyog feedback: minimal hero, calm walk, centred FAQ ---------- */
+#walkdim{ position:fixed; inset:0; z-index:3; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse 78% 66% at 50% 46%, rgba(3,4,14,.42), rgba(3,4,14,.88) 100%),
+             linear-gradient(180deg, rgba(3,4,14,.55), rgba(3,4,14,.25) 42%, rgba(3,4,14,.72)); }
+body.ce-intro-active .character, body.ce-intro-active #finale, body.ce-intro-active #walkdim{
+  opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+#hero{ padding:5.2rem 1rem 4.2rem; transition:none; will-change:opacity,transform; }
+#hero .hero-owasp{ display:flex; align-items:center; justify-content:center;
+  width:min(16.5rem,66vw); padding:.85rem 1.4rem; pointer-events:none;
+  background:#060606; border:1px solid rgba(0,229,255,.75);
+  box-shadow:0 0 26px rgba(0,229,255,.45), inset 0 0 18px rgba(0,229,255,.14);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+#hero .hero-owasp img{ width:100%; height:auto; display:block; }
+#hero h1{ margin:.9rem 0 0; }
+#hero .cta{ margin-top:1.35rem; }
+#hero .hero-sponsors{ margin-top:1.6rem; width:min(43rem,94vw); }
+#hero .sponsor-plate{ height:5.3rem; padding:.45rem 1.05rem; }
+#hero .sponsor-plate.trustlab{ flex:1.55 1 0; }
+#hero .sponsor-plate.statestreet{ flex:1 1 0; background:#fff; }
+.character{ transition:none; will-change:opacity,transform;
+  transform:translate(-50%,calc(-50% + var(--rise,0px))); }
+.character.on{ transform:translate(-50%,calc(-50% + var(--rise,0px))); }
+#finale{ visibility:hidden; opacity:0; transition:none; will-change:opacity,transform; }
+#socials{ transition:none; }
+.chips .chip.pool-chip{ --chipc:var(--yellow);
+  box-shadow:inset 0 3px 0 var(--chipc), inset 0 0 26px color-mix(in srgb,var(--chipc) 34%,transparent),
+             0 0 22px color-mix(in srgb,var(--chipc) 42%,transparent); }
+.btn-offline{ background:rgba(6,8,20,.82); color:var(--cyan); border:2px solid var(--cyan);
+  padding:.95rem 1.7rem; font-size:.92rem;
+  box-shadow:inset 0 0 18px rgba(0,229,255,.18), 0 0 18px rgba(0,229,255,.28); }
+.btn-offline:hover{ color:#fff; border-color:#fff; }
+.reg-note{ margin-top:.85rem; color:#c9d2f2; font-weight:700; letter-spacing:.04em; font-size:.98rem;
+  text-shadow:0 1px 10px rgba(2,3,10,.95); }
+#finale .reg-note{ margin-top:.9rem; }
+#faq .sec-inner{ text-align:center; }
+#faq .sec-kicker{ text-align:center; }
+#faq h2{ transform-origin:center; }
+#faq .faq-list{ margin-left:auto; margin-right:auto; text-align:left; }
+@media (max-width:640px){
+  #hero{ padding:4.6rem 1rem 3.2rem; }
+  #hero .hero-owasp{ width:min(11.5rem,62vw); padding:.65rem 1rem; }
+  #hero .hero-sponsors{ margin-top:1.2rem; }
+  #hero .sponsor-plate{ height:3.7rem; padding:.35rem .55rem; }
+  .character,.character.on{ transform:translateY(var(--rise,0px)); }
+  .btn-offline{ padding:.85rem 1.25rem; font-size:.85rem; }
+}
+
+  /* ---------- camouflage fix + calmer walk (Option A) ----------
+     The SUPPORTED BY strip sat straight on the brightest part of the
+     street art, so its yellow label vanished into the neon. The whole
+     strip (label + both logo plates) now rides on one dark translucent
+     plate with blur, on the hero and on the intro alike; the OWASP
+     plate, Register button and title get the same dark separation.
+     During the walk the street itself is dimmed/desaturated/softened
+     (JS grading on #citybg + #city, plus the stronger #walkdim below)
+     so panels and characters read against a quiet, matched backdrop
+     instead of competing with full-brightness neon. */
+  #spacer{ height:920vh; } /* stops arrive sooner; less dead scroll between them */
+  #walkdim{
+    background:radial-gradient(ellipse 80% 68% at 50% 46%, rgba(3,4,14,.58), rgba(3,4,14,.94) 100%),
+               linear-gradient(180deg, rgba(3,4,14,.68), rgba(3,4,14,.34) 42%, rgba(3,4,14,.82)); }
+  #hero .hero-sponsors, #city-entry-stage .ce-sponsors{
+    background:rgba(3,4,12,.9);
+    border:1px solid rgba(252,238,10,.55);
+    box-shadow:0 18px 44px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.08),
+               0 0 26px rgba(252,238,10,.14);
+    backdrop-filter:blur(14px) saturate(.85);
+    -webkit-backdrop-filter:blur(14px) saturate(.85);
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); }
+  #hero .hero-sponsors{ padding:1rem 1.15rem 1.1rem; }
+  #city-entry-stage .ce-sponsors{ padding:.85rem 1rem .95rem; }
+  #hero .sponsor-label, #city-entry-stage .ce-sponsor-label{
+    color:#ffe93d; font-size:.76rem; letter-spacing:.4em;
+    text-shadow:0 1px 0 rgba(0,0,0,.9), 0 2px 12px rgba(0,0,0,.95), 0 0 16px rgba(252,238,10,.5); }
+  #city-entry-stage .ce-sponsor-label{ font-size:.7rem; }
+  #hero .sponsor-label::before,#hero .sponsor-label::after,
+  #city-entry-stage .ce-sponsor-label::before,#city-entry-stage .ce-sponsor-label::after{
+    height:2px; }
+  #hero .sponsor-label::before,#city-entry-stage .ce-sponsor-label::before{
+    background:linear-gradient(90deg,transparent,rgba(252,238,10,.95)); }
+  #hero .sponsor-label::after,#city-entry-stage .ce-sponsor-label::after{
+    background:linear-gradient(90deg,rgba(252,238,10,.95),transparent); }
+  #hero .sponsor-plates{ margin-top:.8rem; }
+  #hero .sponsor-plate.trustlab, #city-entry-stage .ce-sponsor-plate.trustlab{
+    background:rgba(4,5,16,.96); border-color:rgba(252,238,10,.85); }
+  #hero .sponsor-plate.statestreet, #city-entry-stage .ce-sponsor-plate.statestreet{
+    background:#fff; box-shadow:inset 0 0 0 1px rgba(3,4,12,.25); }
+  /* OWASP plate + title + Register: same dark separation from the street */
+  #hero .hero-owasp{ background:rgba(3,4,12,.94);
+    border-color:rgba(0,229,255,.9);
+    box-shadow:0 14px 36px rgba(0,0,0,.6), 0 0 26px rgba(0,229,255,.4),
+               inset 0 0 18px rgba(0,229,255,.14);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  #hero h1{ text-shadow:0 3px 0 rgba(2,3,10,.85), 0 6px 26px rgba(2,3,10,.92),
+      0 0 38px rgba(0,229,255,.45), 4px 4px 0 rgba(255,42,109,.55), -3px -2px 0 rgba(0,229,255,.4); }
+  #hero h1 .yr{ text-shadow:0 3px 0 rgba(2,3,10,.85), 0 6px 26px rgba(2,3,10,.92),
+      0 0 36px rgba(252,238,10,.55); }
+  #hero .cta .btn-yellow, #finale .cta .btn-yellow{
+    filter:drop-shadow(0 0 2px rgba(3,4,12,.95)) drop-shadow(0 12px 22px rgba(0,0,0,.6))
+           drop-shadow(0 0 16px rgba(252,238,10,.35)); }
+  #city-entry-stage .ce-title-main{ text-shadow:0 3px 0 rgba(2,3,10,.85),
+      0 6px 28px rgba(2,3,10,.92), 0 0 38px rgba(0,229,255,.5),
+      5px 5px 0 rgba(255,42,109,.62), -3px -2px 0 rgba(0,229,255,.45); }
+  #city-entry-stage .ce-title-sub{ text-shadow:0 2px 0 rgba(2,3,10,.85),
+      0 4px 20px rgba(2,3,10,.92), 0 0 28px rgba(252,238,10,.52), 3px 3px 0 rgba(255,42,109,.55); }
+  /* quieter character halo so the cut-out stops shouting over its panel */
+  .character .char-frame::before{ opacity:.55; }
+  @media (max-width:640px){
+    #hero .hero-sponsors{ padding:.8rem .8rem .85rem; }
+    #hero .sponsor-label{ font-size:.66rem; letter-spacing:.32em; }
+    #city-entry-stage .ce-sponsors{ padding:.7rem .75rem .8rem; }
+    #city-entry-stage .ce-sponsor-label{ font-size:.62rem; letter-spacing:.3em; }
+  }
+  @media (max-height:760px){
+    #hero .hero-owasp{ width:min(13rem,60vw); padding:.6rem 1.1rem; }
+    #hero .sponsor-plate{ height:4.1rem; }
+    #hero .hero-sponsors{ margin-top:1.1rem; padding:.75rem 1rem .85rem; }
+  }

@@ -72,7 +72,7 @@
 </div>
 <img id="citybg" src="assets/images/night-city.webp" alt="" aria-hidden="true" fetchpriority="high" />
 <canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the QuestCon event details."></canvas>
-<div class="vignette"></div><div class="scan"></div>
+<div class="vignette"></div><div class="scan"></div><div id="walkdim" aria-hidden="true"></div>
 <div id="err" role="alert"></div>
 
 <header>
@@ -94,13 +94,10 @@
 </header>
 
 <section id="hero">
-  <div class="presents">OWASP PCCoE</div>
+  <div class="hero-owasp"><img src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div>
   <h1>QUESTCON<span class="yr">'27</span></h1>
-  <div class="sub">Hybrid <span>• Online + Offline</span></div>
-  <p class="tag">23–24 Jan 2027 · ₹15,000 · Teams of 1–5</p>
   <div class="cta">
-    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register free →</a>
-    <button class="btn btn-ghost" id="walkBtn" type="button">Walk the city ↓</button>
+    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register →</a>
   </div>
   <div class="hero-sponsors" aria-label="Supported by IIT Bombay Trust Lab and State Street">
     <div class="sponsor-label">Supported by</div>
@@ -114,19 +111,21 @@
 <div id="characters"></div>
 <div id="cards"></div>
 
-<section id="finale" style="display:none">
+<section id="finale">
   <div class="presents">The Portal</div>
   <h2>WAKE UP, <span>EDGERUNNER</span></h2>
   <p>23–24 Jan 2027 · Hybrid • Online + Offline</p>
   <div class="cta">
-    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register free →</a>
+    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
+    <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
     <button class="btn btn-ghost" type="button" data-section="about">Explore ↓</button>
     <button class="btn btn-ghost" id="againBtn" type="button">↺ Walk again</button>
   </div>
+  <p class="reg-note">Offline registration link coming soon — contact coordinators</p>
   <div class="fine">24 hours · ₹15,000 · Teams of 1–5 · Free</div>
 </section>
 
-<footer id="socials" class="on" aria-label="OWASP PCCoE links">
+<footer id="socials" aria-label="OWASP PCCoE links">
   <a href="https://substack.com/@owasppccoe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14l7 6 7-6"/></svg>Substack</a>
   <a href="https://medium.com/me/following-feed/writers/5196284c059f" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12"/></svg>Medium</a>
   <a href="https://discord.gg/ucs7zqR78U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg>Discord</a>
@@ -154,10 +153,10 @@
       <div class="chips">
         <span class="chip"><b>24</b> Hours</span>
         <span class="chip">Teams <b>1–5</b></span>
-        <span class="chip"><b>₹15,000</b> Prize Pool</span>
+        <span class="chip pool-chip"><b>₹15,000</b> Online Pool</span>
         <span class="chip"><b>9</b> Domains</span>
         <span class="chip">Entry <b>Free</b></span>
-        <span class="chip"><b>₹20,000</b> Offline Pool · Tentative</span>
+        <span class="chip pool-chip"><b>₹20,000</b> Offline Pool · Tentative</span>
       </div>
     </div>
   </section>
@@ -253,8 +252,10 @@
         </div>
       </div>
       <div class="cta">
-        <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register free →</a>
+        <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
+        <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
       </div>
+      <p class="reg-note">Offline registration link coming soon — contact coordinators</p>
     </div>
   </section>
 
