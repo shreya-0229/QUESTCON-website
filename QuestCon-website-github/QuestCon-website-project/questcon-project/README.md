@@ -15,16 +15,23 @@ proper files so it is easier to maintain and extend with a backend later.
 questcon-project/
 ├── index.html                  # Page markup (tabs, hero, domains, sections)
 ├── css/
-│   ├── style.css               # Site styles
+│   ├── style.css               # Site styles (amber-glass primary
+│   │                           # buttons; neon city-street painting
+│   │                           # behind THE RUN + Domains sections)
 │   └── city-entry.css          # Arpita's cinematic city-entry intro styles
 │                               # (+ small app-shell safe-area glue)
 ├── js/
 │   ├── city-entry.js           # Arpita's cinematic 3D city-entry intro:
 │   │                           # pixel corridor, live countdown, zoom
 │   │                           # descend into the hero, Skip Intro
-│   ├── main.js                 # Site logic: 8-stop event-detail scroll walk
-│   │                           # (split character card / written detail), 3D
-│   │                           # character cut-out parallax/tilt, nav, FAQ
+│   ├── main.js                 # Site logic: Techfest-feel cinematic
+│   │                           # scroll (880vh pinned scene: camera
+│   │                           # orbits the tower on the left — hinged
+│   │                           # tower slices fold/open, city counter-
+│   │                           # pans — then dives through the tower
+│   │                           # base past rushing walls into fog/light
+│   │                           # and out at the glass event cards; Lucy
+│   │                           # in profile facing the tower), nav, FAQ
 │   ├── run-filters.js          # THE RUN phase-timeline filter pills
 │   ├── contact.js              # Contact section: copy buttons + inquiry
 │   │                           # form POSTing to Google Apps Script
@@ -33,7 +40,12 @@ questcon-project/
 ├── assets/
 │   ├── favicon.svg
 │   └── images/
-│       ├── night-city.webp     # Detailed anime Night City street background
+│       ├── night-city-tower.webp  # High-res (2560×1440) tower scene:
+│       │                          # landmark tower left, city around it,
+│       │                          # zoom destination of the scroll
+│       ├── night-city-cinematic.webp  # Earlier cinematic scene (unused)
+│       ├── night-city.webp     # Neon street painting behind
+│       │                          # THE RUN + Domains sections
 │       ├── characters/         # One portrait per district guide
 │       │   ├── falco.webp          (OSINT)
 │       │   ├── lucy.webp           (Web Security)
@@ -45,6 +57,8 @@ questcon-project/
 │       │   ├── adam-smasher.webp   (AI Security)
 │       │   ├── rebecca.webp        (MISC)
 │       │   ├── david-martinez-cutout.webp  # Outline character cut-outs
+│       │   ├── lucy-profile-cutout.webp    # Lucy in profile, facing
+│       │   │                               # the tower (cinematic scroll)
 │       │   ├── lucy-cutout.webp            # (scroll walk;
 │       │   ├── kiwi-cutout.webp            #  transparent-background WebP)
 │       │   ├── maine-cutout.webp

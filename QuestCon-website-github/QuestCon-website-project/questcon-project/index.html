@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="assets/favicon.svg" />
-<link rel="preload" as="image" href="assets/images/night-city.webp" />
+<link rel="preload" as="image" href="assets/images/night-city-tower.webp" />
 <script>
 /* Start at the top so the city-entry intro plays on every fresh open; a
    deep link to a real section (#about, #faq, ...) keeps its position and
@@ -18,7 +18,7 @@
   }
 }catch(e){}})();
 </script>
-<title>QuestCon '27 — Scroll to Walk Night City</title>
+<title>QuestCon '27 — Enter Night City</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Road+Rage&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -70,8 +70,18 @@
 
   <button class="ce-skip-btn" type="button" aria-label="Skip intro and enter Night City">Skip Intro &#8594;</button>
 </div>
-<img id="citybg" src="assets/images/night-city.webp" alt="" aria-hidden="true" fetchpriority="high" />
-<canvas id="city" aria-label="3D neon Night City street. Scroll to walk through the QuestCon event details."></canvas>
+<img id="citybg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" fetchpriority="high" />
+<div id="towerOrbit" aria-hidden="true">
+  <div class="tslice s1"><img src="assets/images/night-city-tower.webp" alt=""></div>
+  <div class="tslice s2"><img src="assets/images/night-city-tower.webp" alt=""></div>
+  <div class="tslice s3"><img src="assets/images/night-city-tower.webp" alt=""></div>
+</div>
+<div id="throughWalls" aria-hidden="true">
+  <div class="twall left"><img src="assets/images/night-city-tower.webp" alt=""></div>
+  <div class="twall right"><img src="assets/images/night-city-tower.webp" alt=""></div>
+</div>
+<div id="towerBurst" aria-hidden="true"></div>
+<canvas id="city" aria-label="Neon Night City street. Scroll to descend into the QuestCon event details."></canvas>
 <div class="vignette"></div><div class="scan"></div><div id="walkdim" aria-hidden="true"></div>
 <div id="err" role="alert"></div>
 
@@ -95,7 +105,8 @@
 
 <section id="hero">
   <div class="hero-owasp"><img src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div>
-  <h1>QUESTCON<span class="yr">'27</span></h1>
+  <h1 aria-label="QuestCon 27"><span class="tl">Q</span><span class="tl">U</span><span class="tl">E</span><span class="tl">S</span><span class="tl">T</span><span class="tl">C</span><span class="tl">O</span><span class="tl">N</span><span class="tl yr">'27</span></h1>
+  <div class="hero-date">23–24 January 2027 · Hybrid · 24 Hours</div>
   <div class="cta">
     <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register →</a>
   </div>
@@ -108,38 +119,81 @@
   </div>
 </section>
 
-<div id="characters"></div>
-<div id="cards"></div>
+<img id="cityFg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" />
+<div id="sceneGrade" aria-hidden="true"></div>
+<div id="mistLayer" aria-hidden="true"><div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div></div>
+<div id="fogWipe" aria-hidden="true"><div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div><div class="fog-core"></div></div>
+<div id="groundGlow" aria-hidden="true"><div class="gg-pulse"></div></div>
+<div id="grain" aria-hidden="true"></div>
 
-<section id="finale">
-  <div class="presents">The Portal</div>
-  <h2>WAKE UP, <span>EDGERUNNER</span></h2>
-  <p>23–24 Jan 2027 · Hybrid • Online + Offline</p>
-  <div class="cta">
-    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
-    <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
-    <button class="btn btn-ghost" type="button" data-section="about">Explore ↓</button>
-    <button class="btn btn-ghost" id="againBtn" type="button">↺ Walk again</button>
+
+<figure id="davidGuide" aria-hidden="true">
+  <div class="david-glow"></div><div class="david-ground"></div>
+  <img src="assets/images/characters/david-martinez-cutout.webp" alt="" fetchpriority="low">
+  
+</figure>
+
+
+<figure id="lucyGuide" aria-label="Lucy, your guide into Night City">
+  <div class="lucy-glow" aria-hidden="true"></div><div class="lucy-ground" aria-hidden="true"></div>
+  <img src="assets/images/characters/lucy-profile-cutout.webp" alt="Lucy in profile on a rooftop, facing the great tower across Night City" fetchpriority="low">
+  
+</figure>
+
+<section id="sceneCards" aria-label="QuestCon event details">
+  <div class="sc-head">
+    <div class="sc-kicker">The Gig // QuestCon '27</div>
+    <h2>WAKE UP, <span>EDGERUNNER</span></h2>
   </div>
-  <p class="reg-note">Offline registration link coming soon — contact coordinators</p>
-  <div class="fine">24 hours · ₹15,000 · Teams of 1–5 · Free</div>
+  <div class="sc-grid">
+    <article class="sc-card" style="--acc:#ff2a6d">
+      <div class="sc-top"><span>01 // Dates</span><span>24 Hours</span></div>
+      <div class="sc-big">23–24 JAN 2027</div>
+      <p><b>10 AM → 10 AM IST.</b> Two days, one city — hybrid online + offline.</p>
+    </article>
+    <article class="sc-card" style="--acc:#fcee0a">
+      <div class="sc-top"><span>02 // Register</span><span>Free Entry</span></div>
+      <div class="sc-big">FREE ENTRY</div>
+      <div class="sc-btns">
+        <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
+        <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
+      </div>
+      <p class="sc-note">Offline registration link coming soon — contact coordinators.</p>
+    </article>
+    <article class="sc-card" style="--acc:#00ffb3">
+      <div class="sc-top"><span>03 // Prizes</span><span>Two Pools</span></div>
+      <div class="sc-big"><span class="amt">₹15,000</span> ONLINE</div>
+      <p><b>₹20,000 offline pool</b> (tentative). Both arenas pay out.</p>
+    </article>
+    <article class="sc-card" style="--acc:#00e5ff">
+      <div class="sc-top"><span>04 // Teams</span><span>9 Domains</span></div>
+      <div class="sc-big">TEAMS 1–5</div>
+      <p>Solo runners welcome, crews of five max. <b>Beginners welcome.</b></p>
+    </article>
+  </div>
+  <div class="sc-foot">
+    <button class="btn btn-yellow" type="button" data-section="about">Explore the City ↓</button>
+    <button class="btn btn-ghost" type="button" data-phase="0">↺ Replay Descent</button>
+  </div>
 </section>
 
-<footer id="socials" aria-label="OWASP PCCoE links">
-  <a href="https://substack.com/@owasppccoe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14l7 6 7-6"/></svg>Substack</a>
-  <a href="https://medium.com/me/following-feed/writers/5196284c059f" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12"/></svg>Medium</a>
-  <a href="https://discord.gg/ucs7zqR78U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg>Discord</a>
-  <a href="https://www.instagram.com/pccoe_owasp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M17 7h.01"/></svg>Instagram</a>
-  <a href="https://www.linkedin.com/company/owasp-student-chapter-pccoe/posts/?feedView=all" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10v8M6 6h.01M11 18v-5a3 3 0 0 1 6 0v5M11 10v1"/></svg>LinkedIn</a>
-  <a class="reg" href="https://questcon.ctf7.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>Register</a>
-</footer>
+<nav class="side-rail" id="leftRail" aria-label="Jump to a section">
+  <button type="button" data-phase="0" class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="rail-t">Home</span><span class="lbl">Home</span></button>
+  <button type="button" data-section="domains" aria-label="Domains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><span class="rail-t">Domains</span><span class="lbl">Domains</span></button>
+  <button type="button" data-section="event" aria-label="Event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span class="rail-t">Event</span><span class="lbl">Event</span></button>
+  <button type="button" data-section="prizes" aria-label="Prizes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v3M8.5 20h7M12 16v4"/></svg><span class="rail-t">Prizes</span><span class="lbl">Prizes</span></button>
+  <button type="button" data-section="contact" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg><span class="rail-t">Contact</span><span class="lbl">Contact</span></button>
+</nav>
 
-<div id="rail" aria-label="Jump to an event detail"></div>
-<div id="hud"><b id="hudNow">Night City Gate</b> · <span id="hudCount">Scroll ↓</span></div>
-<div id="walkbtns">
-  <button id="prevBtn" type="button" aria-label="Previous stop">↑</button>
-  <button id="nextBtn" type="button" aria-label="Next stop">↓</button>
-</div>
+<nav class="side-rail" id="rightRail" aria-label="OWASP PCCoE links">
+  <a href="https://www.instagram.com/pccoe_owasp/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M17 7h.01"/></svg><span class="rail-t">Instagram</span><span class="lbl">Instagram</span></a>
+  <a href="https://discord.gg/ucs7zqR78U" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg><span class="rail-t">Discord</span><span class="lbl">Discord</span></a>
+  <a href="https://www.linkedin.com/company/owasp-student-chapter-pccoe/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10v8M6 6h.01M11 18v-5a3 3 0 0 1 6 0v5M11 10v1"/></svg><span class="rail-t">LinkedIn</span><span class="lbl">LinkedIn</span></a>
+  <a href="https://substack.com/@owasppccoe" target="_blank" rel="noopener" aria-label="Substack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h14M5 14l7 6 7-6"/></svg><span class="rail-t">Substack</span><span class="lbl">Substack</span></a>
+  <a href="https://medium.com/me/following-feed/writers/5196284c059f" target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V6l8 7 8-7v12"/></svg><span class="rail-t">Medium</span><span class="lbl">Medium</span></a>
+</nav>
+
+<div id="scrollCue" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
 <div id="bar"></div>
 <div id="entry-spacer" aria-hidden="true"></div>
 <div id="spacer"></div>
