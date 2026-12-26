@@ -13,6 +13,7 @@
         row.classList.toggle('hide',!show);
         if(show){ row.classList.remove('pop'); void row.offsetWidth; row.classList.add('pop'); }
       });
+      setTimeout(function(){ window.dispatchEvent(new Event('resize')); },60);
     });
   });
 })();

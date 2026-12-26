@@ -1,9 +1,11 @@
 # QuestCon CTF '27 — Website
 
-Scroll-through Night City website for QuestCon CTF 2027 (OWASP Student Chapter PCCoE,
-supported by State Street & TrustLab IITB). Hybrid (online + offline), 23–24 Jan 2027,
-9 domains, ₹15,000 online prize pool plus a ₹20,000 tentative offline
-prize pool, teams of 1–5, free registration on CTF7.
+Scroll-through Night City website for QuestCon CTF 2027 (organized by OWASP
+Student Chapter PCCoE; supported by IIT Bombay Trust Lab and State Street).
+Hybrid: offline 23 Jan 2027, 9 AM–6 PM IST at PCCOE Akurdi (₹100/team on
+Unstop, registration deadline 22 January 2027; prizes ₹20,000/₹15,000/₹10,000 + certificates) and online
+23–24 Jan 2027, 10 AM–10 AM IST (free on CTF7; prizes ₹7,000/₹5,000/₹3,000).
+9 domains, teams of 1–5.
 
 This is the multi-file version of the site that was previously deployed as one
 self-contained `index.html`. Same design, content and behaviour — just split into
@@ -18,12 +20,25 @@ questcon-project/
 │   ├── style.css               # Site styles (amber-glass primary
 │   │                           # buttons; neon city-street painting
 │   │                           # behind THE RUN + Domains sections)
-│   └── city-entry.css          # Arpita's cinematic city-entry intro styles
-│                               # (+ small app-shell safe-area glue)
+│   └── city-entry.css          # Start/loading page styles + performance
+│                               # pass (no Three.js corridor, cheaper
+│                               # paint): animated
+│                               # Night City train ride behind the
+│                               # QUESTCON / CTF 2027 composition,
+│                               # countdown, sponsors, loading bar;
+│                               # ONE clean train artwork (no video,
+│                               # never cut into layers) pans gently
+│                               # right-to-left + pushes in on scroll
+│                               # with light streaks, so the train
+│                               # feels moving in one direction with
+│                               # no seams/ghost bars; then train
+│                               # doors close and the light seam
+│                               # opens into the hero (+ safe-area)
 ├── js/
-│   ├── city-entry.js           # Arpita's cinematic 3D city-entry intro:
-│   │                           # pixel corridor, live countdown, zoom
-│   │                           # descend into the hero, Skip Intro
+│   ├── city-entry.js           # Train-ride start/loading page: live
+│   │                           # countdown, loading progress, scroll
+│   │                           # through the train doors into the
+│   │                           # hero, Skip Intro
 │   ├── main.js                 # Site logic: Techfest-feel cinematic
 │   │                           # scroll (880vh pinned scene: camera
 │   │                           # orbits the tower on the left — hinged
@@ -32,15 +47,21 @@ questcon-project/
 │   │                           # base past rushing walls into fog/light
 │   │                           # and out at the glass event cards; Lucy
 │   │                           # in profile facing the tower), nav, FAQ
+│   ├── prizes-toggle.js        # Prizes Offline/Online track toggle
+│   │                           # (podium: Runner Up / Champion /
+│   │                           # Third Place per track)
 │   ├── run-filters.js          # THE RUN phase-timeline filter pills
-│   ├── contact.js              # Contact section: copy buttons + inquiry
-│   │                           # form POSTing to Google Apps Script
-│   └── vendor/
-│       └── three.min.js        # Three.js bundle (library + addons, MIT licensed)
+│   └── contact.js              # Contact section: copy buttons + inquiry
+│                               # form POSTing to Google Apps Script
 ├── assets/
 │   ├── favicon.svg
 │   └── images/
-│       ├── night-city-tower.webp  # High-res (2560×1440) tower scene:
+│       ├── journey-train.webp     # Single clean train artwork for the
+│       │                          # start/loading page + scroll pan
+│       │                          # (1600×900 compressed, first screen)
+│       ├── journey-train-mobile.webp  # Portrait train artwork
+│       │                          # (900×1600 compressed, phones)
+│       ├── night-city-tower.webp  # Tower scene (1920×1080 compressed):
 │       │                          # landmark tower left, city around it,
 │       │                          # zoom destination of the scroll
 │       ├── night-city-cinematic.webp  # Earlier cinematic scene (unused)
@@ -134,7 +155,7 @@ for cleanliness.
 
 ## Backend
 
-Registration runs on CTF7 (https://questcon.ctf7.com/). The contact form
+Offline registration runs on Unstop (https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484); online registration runs on CTF7 (https://questcon.ctf7.com/). The contact form
 POSTs to a chapter-owned Google Apps Script web app (source:
 [`api/contact-apps-script.gs`](api/contact-apps-script.gs); endpoint URL is
 `CONTACT_ENDPOINT` at the top of `js/contact.js`), which saves messages to a

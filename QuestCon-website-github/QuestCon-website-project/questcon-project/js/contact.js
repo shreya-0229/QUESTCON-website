@@ -47,7 +47,7 @@ const CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwcJtUX07ijVRT
   var statusEl=document.getElementById('cfStatus');
   var noteEl=document.getElementById('cfNote');
   var sendBtn=form.querySelector('.msg-send');
-  var sendLabel=sendBtn?sendBtn.textContent:'Send Message →';
+  var sendLabel=sendBtn?sendBtn.textContent:'Send Message';
   /* Once the Apps Script URL is pasted in, the note no longer
      says the email app opens — sending becomes direct. */
   if(CONTACT_ENDPOINT&&noteEl){

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="assets/favicon.svg" />
-<link rel="preload" as="image" href="assets/images/night-city-tower.webp" />
+<link rel="preload" as="image" href="assets/images/journey-train.webp" media="(min-width:641px)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/images/journey-train-mobile.webp" media="(max-width:640px)" fetchpriority="high" />
 <script>
 /* Start at the top so the city-entry intro plays on every fresh open; a
    deep link to a real section (#about, #faq, ...) keeps its position and
@@ -13,6 +14,10 @@
 (function(){try{
   var known={about:1,domains:1,event:1,prizes:1,sponsors:1,faq:1,contact:1};
   if(!known[(location.hash||'').slice(1)]){
+    document.documentElement.classList.add('ce-loading');
+    window.__ceLoadFallback=setTimeout(function(){
+      document.documentElement.classList.remove('ce-loading');
+    },7000);
     if('scrollRestoration' in history) history.scrollRestoration='manual';
     window.scrollTo(0,0);
   }
@@ -26,15 +31,32 @@
 <link rel="stylesheet" href="css/city-entry.css" />
 </head>
 <body class="ce-intro-active">
-<div id="city-entry-stage" aria-label="QuestCon 2027 Cinematic City Entry">
+<div id="city-entry-stage" aria-label="QuestCon CTF 2027 train ride loading page">
+  <picture class="ce-train-art-wrap" aria-hidden="true">
+    <source media="(max-width:640px)" srcset="assets/images/journey-train-mobile.webp">
+    <img class="ce-train-art" src="assets/images/journey-train.webp" alt=""
+      fetchpriority="high" decoding="async">
+  </picture>
+  <div class="ce-train-streaks" aria-hidden="true">
+    <span class="st1"></span><span class="st2"></span><span class="st3"></span>
+  </div>
   <div class="ce-backdrop" aria-hidden="true">
     <div class="ce-sky"></div>
+    <div class="ce-glow"></div>
+    <div class="ce-particles"></div>
     <div class="ce-vignette"></div>
     <div class="ce-scanlines"></div>
   </div>
+  <div class="journey" aria-hidden="true">
+    <div class="j-scene j-train">
+      <div class="j-door left"></div><div class="j-door right"></div>
+      <div class="j-seam"></div>
+      <div class="j-label">NEXT STOP &middot; <b>QUESTCON '27</b></div>
+    </div>
+  </div>
   <canvas class="ce-canvas" aria-hidden="true"></canvas>
 
-  <section class="ce-ch1" aria-label="QuestCon CTF 2027 City Entry">
+  <section class="ce-ch1" aria-label="QuestCon CTF 2027 loading">
     <div class="ce-hero-card">
       <h1 class="ce-title">
         <span class="ce-title-main">QUESTCON</span>
@@ -44,41 +66,37 @@
       <div class="ce-sponsors" aria-label="Supported by IIT Bombay Trust Lab and State Street">
         <div class="ce-sponsor-label">Supported by</div>
         <div class="ce-sponsor-plates">
-          <span class="ce-sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></span>
-          <span class="ce-sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></span>
+          <span class="ce-sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo" width="1599" height="225"></span>
+          <span class="ce-sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo" width="640" height="470"></span>
         </div>
       </div>
-    </div>
-
-    <div class="ce-bottom-bar">
-      <div class="ce-meta-group">
-        <div>
-          <span class="ce-meta-label">WINDOW</span>
-          <span class="ce-meta-val">10 AM &#8211; 10 AM (24H)</span>
+      <div class="ce-loading">
+        <div class="ce-load-row">
+          <span class="ce-load-label">Loading // Night City train</span>
+          <span class="ce-load-pct">0%</span>
         </div>
-        <div>
-          <span class="ce-meta-label">MODE</span>
-          <span class="ce-meta-val">Hybrid // Online + Offline</span>
+        <div class="ce-load-track" role="progressbar" aria-label="Loading QuestCon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="ce-load-fill"></div>
         </div>
       </div>
-      <div class="ce-scroll-cue">
-        <span>SCROLL TO DESCEND</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
+      <button class="ce-enter-btn" type="button" disabled>
+        Scroll to enter
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
   </section>
 
-  <button class="ce-skip-btn" type="button" aria-label="Skip intro and enter Night City">Skip Intro &#8594;</button>
+  <button class="ce-skip-btn" type="button" aria-label="Skip intro and enter Night City">Skip Intro</button>
 </div>
-<img id="citybg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" fetchpriority="high" />
+<img id="citybg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
 <div id="towerOrbit" aria-hidden="true">
-  <div class="tslice s1"><img src="assets/images/night-city-tower.webp" alt=""></div>
-  <div class="tslice s2"><img src="assets/images/night-city-tower.webp" alt=""></div>
-  <div class="tslice s3"><img src="assets/images/night-city-tower.webp" alt=""></div>
+  <div class="tslice s1"><img src="assets/images/night-city-tower.webp" alt="" fetchpriority="low" decoding="async"></div>
+  <div class="tslice s2"><img src="assets/images/night-city-tower.webp" alt="" fetchpriority="low" decoding="async"></div>
+  <div class="tslice s3"><img src="assets/images/night-city-tower.webp" alt="" fetchpriority="low" decoding="async"></div>
 </div>
 <div id="throughWalls" aria-hidden="true">
-  <div class="twall left"><img src="assets/images/night-city-tower.webp" alt=""></div>
-  <div class="twall right"><img src="assets/images/night-city-tower.webp" alt=""></div>
+  <div class="twall left"><img src="assets/images/night-city-tower.webp" alt="" fetchpriority="low" decoding="async"></div>
+  <div class="twall right"><img src="assets/images/night-city-tower.webp" alt="" fetchpriority="low" decoding="async"></div>
 </div>
 <div id="towerBurst" aria-hidden="true"></div>
 <canvas id="city" aria-label="Neon Night City street. Scroll to descend into the QuestCon event details."></canvas>
@@ -97,29 +115,30 @@
     <a class="tab" href="#faq" data-tab="faq">FAQ</a>
     <a class="tab" href="#contact" data-tab="contact">Contact</a>
   </nav>
-  <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register</a>
+  <a class="btn btn-yellow" href="#sceneCards" data-register-cards aria-label="Register — go to the Wake Up, Edgerunner registration choices">Register</a>
   <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tabs">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
 </header>
 
 <section id="hero">
-  <div class="hero-owasp"><img src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div>
+  <div class="hero-owasp"><img src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo" width="181" height="56"></div>
   <h1 aria-label="QuestCon 27"><span class="tl">Q</span><span class="tl">U</span><span class="tl">E</span><span class="tl">S</span><span class="tl">T</span><span class="tl">C</span><span class="tl">O</span><span class="tl">N</span><span class="tl yr">'27</span></h1>
-  <div class="hero-date">23–24 January 2027 · Hybrid · 24 Hours</div>
+  <div class="hero-date">Offline · 23 Jan 2027 · 9 AM–6 PM IST · PCCOE Akurdi<br>Online · 23–24 Jan 2027 · 10 AM–10 AM IST</div>
   <div class="cta">
-    <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register →</a>
+    <a class="btn btn-yellow" href="#sceneCards" data-register-cards aria-label="Register offline — go to the Wake Up, Edgerunner registration choices">Register Offline</a>
+    <a class="btn btn-offline" href="#sceneCards" data-register-cards aria-label="Register online — go to the Wake Up, Edgerunner registration choices">Register Online</a>
   </div>
   <div class="hero-sponsors" aria-label="Supported by IIT Bombay Trust Lab and State Street">
     <div class="sponsor-label">Supported by</div>
     <div class="sponsor-plates">
-      <span class="sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></span>
-      <span class="sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></span>
+      <span class="sponsor-plate trustlab"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo" width="1599" height="225"></span>
+      <span class="sponsor-plate statestreet"><img src="assets/images/logos/state-street.jpg" alt="State Street logo" width="640" height="470"></span>
     </div>
   </div>
 </section>
 
-<img id="cityFg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" />
+<img id="cityFg" src="assets/images/night-city-tower.webp" alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
 <div id="sceneGrade" aria-hidden="true"></div>
 <div id="mistLayer" aria-hidden="true"><div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div></div>
 <div id="fogWipe" aria-hidden="true"><div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div><div class="fog-core"></div></div>
@@ -129,7 +148,7 @@
 
 <figure id="davidGuide" aria-hidden="true">
   <div class="david-glow"></div><div class="david-ground"></div>
-  <img src="assets/images/characters/david-martinez-cutout.webp" alt="" fetchpriority="low">
+  <img src="assets/images/characters/david-martinez-cutout.webp" alt="" fetchpriority="low" decoding="async">
   
 </figure>
 
@@ -147,23 +166,29 @@
   </div>
   <div class="sc-grid">
     <article class="sc-card" style="--acc:#ff2a6d">
-      <div class="sc-top"><span>01 // Dates</span><span>24 Hours</span></div>
-      <div class="sc-big">23–24 JAN 2027</div>
-      <p><b>10 AM → 10 AM IST.</b> Two days, one city — hybrid online + offline.</p>
+      <div class="sc-top"><span>01 // Dates</span><span>Two Arenas</span></div>
+      <div class="sc-big">23 JAN 2027</div>
+      <div class="arena-lines">
+        <p><span class="arena-tag off">Offline</span><b>23 Jan · 9 AM–6 PM IST</b> at PCCOE Akurdi. Reporting 8:30 AM.</p>
+        <p><span class="arena-tag on">Online</span><b>23–24 Jan · 10 AM–10 AM IST</b> (24 hours) on CTF7.</p>
+      </div>
     </article>
     <article class="sc-card" style="--acc:#fcee0a">
-      <div class="sc-top"><span>02 // Register</span><span>Free Entry</span></div>
-      <div class="sc-big">FREE ENTRY</div>
+      <div class="sc-top"><span>02 // Register</span><span>Teams 1–5</span></div>
+      <div class="sc-big">PICK YOUR ARENA</div>
       <div class="sc-btns">
-        <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
-        <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
+        <a class="btn btn-yellow" href="https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484" target="_blank" rel="noopener">Register Offline</a>
+        <a class="btn btn-offline" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online</a>
       </div>
-      <p class="sc-note">Offline registration link coming soon — contact coordinators.</p>
+      <p class="sc-note">Offline ₹100 per team on Unstop · Online free on CTF7.</p>
     </article>
     <article class="sc-card" style="--acc:#00ffb3">
       <div class="sc-top"><span>03 // Prizes</span><span>Two Pools</span></div>
-      <div class="sc-big"><span class="amt">₹15,000</span> ONLINE</div>
-      <p><b>₹20,000 offline pool</b> (tentative). Both arenas pay out.</p>
+      <div class="sc-big"><span class="amt">₹45,000</span> OFFLINE</div>
+      <div class="arena-lines">
+        <p><span class="arena-tag off">Offline</span>Prizes worth <b>₹45,000</b> — ₹20,000 / ₹15,000 / ₹10,000.</p>
+        <p><span class="arena-tag on">Online</span><b>₹15,000</b> pool — ₹7,000 / ₹5,000 / ₹3,000.</p>
+      </div>
     </article>
     <article class="sc-card" style="--acc:#00e5ff">
       <div class="sc-top"><span>04 // Teams</span><span>9 Domains</span></div>
@@ -172,8 +197,8 @@
     </article>
   </div>
   <div class="sc-foot">
-    <button class="btn btn-yellow" type="button" data-section="about">Explore the City ↓</button>
-    <button class="btn btn-ghost" type="button" data-phase="0">↺ Replay Descent</button>
+    <button class="btn btn-yellow" type="button" data-section="about">Explore the City</button>
+    <button class="btn btn-ghost" type="button" data-phase="0">Replay Descent</button>
   </div>
 </section>
 
@@ -203,14 +228,15 @@
     <div class="sec-inner">
       <div class="sec-kicker">01 // About</div>
       <h2 class="jack">Jack <span>In.</span></h2>
-      <p class="lead">Hybrid CTF — <span>online + offline.</span><br>23–24 Jan 2027 · 24 hours · beginners welcome.</p>
+      <p class="lead">Two arenas, one city. <span>Offline at PCCOE Akurdi, online on CTF7.</span><br>Beginners welcome in both.</p>
       <div class="chips">
-        <span class="chip"><b>24</b> Hours</span>
+        <span class="chip pool-chip">Offline <b>23 Jan · 9 AM–6 PM</b> · PCCOE Akurdi</span>
+        <span class="chip pool-chip">Offline prizes worth <b>₹45,000</b></span>
+        <span class="chip">Offline entry <b>₹100 / team</b></span>
+        <span class="chip">Online <b>23–24 Jan · 24 Hours</b></span>
+        <span class="chip pool-chip">Online pool <b>₹15,000</b> · Entry <b>Free</b></span>
         <span class="chip">Teams <b>1–5</b></span>
-        <span class="chip pool-chip"><b>₹15,000</b> Online Pool</span>
         <span class="chip"><b>9</b> Domains</span>
-        <span class="chip">Entry <b>Free</b></span>
-        <span class="chip pool-chip"><b>₹20,000</b> Offline Pool · Tentative</span>
       </div>
     </div>
   </section>
@@ -222,15 +248,15 @@
       <h2>Pick Your <span>District</span></h2>
       <p class="lead">Nine districts. Pick your battlefield.</p>
       <div class="domain-grid">
-        <article class="dcard" style="--acc:#00e5ff"><span class="dart"><img src="assets/images/domain-cards/osint.webp" alt="OSINT domain card art" loading="lazy"><span class="dnum">01 / 09</span></span><span class="dbody"><span class="dname">OSINT</span><span class="dtag">Connect the dots</span><span class="dtags"><span>Geospatial</span><span>Recon</span><span>Metadata</span><span>Footprints</span></span><span class="dguide">Guide · Falco</span></span></article>
-        <article class="dcard" style="--acc:#ff2a6d"><span class="dart"><img src="assets/images/domain-cards/web.webp" alt="Web domain card art" loading="lazy"><span class="dnum">02 / 09</span></span><span class="dbody"><span class="dname">WEB</span><span class="dtag">Exploit the surface</span><span class="dtags"><span>SSRF</span><span>SQLi</span><span>XSS</span><span>OAuth</span></span><span class="dguide">Guide · Lucy</span></span></article>
-        <article class="dcard" style="--acc:#fcee0a"><span class="dart"><img src="assets/images/domain-cards/crypto.webp" alt="Crypto domain card art" loading="lazy"><span class="dnum">03 / 09</span></span><span class="dbody"><span class="dname">CRYPTO</span><span class="dtag">Break the ciphers</span><span class="dtags"><span>RSA</span><span>AES</span><span>ECC</span><span>Lattice</span></span><span class="dguide">Guide · Kiwi</span></span></article>
-        <article class="dcard" style="--acc:#7c4dff"><span class="dart"><img src="assets/images/domain-cards/forensics.webp" alt="Forensics domain card art" loading="lazy"><span class="dnum">04 / 09</span></span><span class="dbody"><span class="dname">FORENSICS</span><span class="dtag">Find the truth</span><span class="dtags"><span>Memory</span><span>PCAP</span><span>Artifacts</span><span>Logs</span></span><span class="dguide">Guide · Maine</span></span></article>
-        <article class="dcard" style="--acc:#00ffb3"><span class="dart"><img src="assets/images/domain-cards/reverse.webp" alt="Reverse domain card art" loading="lazy"><span class="dnum">05 / 09</span></span><span class="dbody"><span class="dname">REVERSE</span><span class="dtag">Peel back the code</span><span class="dtags"><span>Assembly</span><span>Decompile</span><span>Patching</span><span>Anti-Debug</span></span><span class="dguide">Guide · Pilar</span></span></article>
-        <article class="dcard" style="--acc:#ff7a00"><span class="dart"><img src="assets/images/domain-cards/pwn.webp" alt="Pwn domain card art" loading="lazy"><span class="dnum">06 / 09</span></span><span class="dbody"><span class="dname">PWN</span><span class="dtag">Take control</span><span class="dtags"><span>Overflow</span><span>ROP</span><span>Heap</span><span>ASLR</span></span><span class="dguide">Guide · David</span></span></article>
-        <article class="dcard" style="--acc:#ff4dd8"><span class="dart"><img src="assets/images/characters/dorio.webp" alt="Steganography guide Dorio" loading="lazy"><span class="dnum">07 / 09</span></span><span class="dbody"><span class="dname">STEGO</span><span class="dtag">Hidden in plain sight</span><span class="dtags"><span>LSB</span><span>Pixels</span><span>Audio</span><span>Metadata</span></span><span class="dguide">Guide · Dorio</span></span></article>
-        <article class="dcard" style="--acc:#4dc3ff"><span class="dart"><img src="assets/images/characters/adam-smasher.webp" alt="AI Security guide Adam Smasher" loading="lazy"><span class="dnum">08 / 09</span></span><span class="dbody"><span class="dname">AI SEC</span><span class="dtag">Jailbreak the machine</span><span class="dtags"><span>Injection</span><span>Jailbreak</span><span>Models</span><span>Data</span></span><span class="dguide">Guide · Adam Smasher</span></span></article>
-        <article class="dcard" style="--acc:#c6ff00"><span class="dart"><img src="assets/images/domain-cards/misc.webp" alt="Misc domain card art" loading="lazy"><span class="dnum">09 / 09</span></span><span class="dbody"><span class="dname">MISC</span><span class="dtag">Expect the unexpected</span><span class="dtags"><span>Hardware</span><span>Radio</span><span>Esoteric</span><span>Wildcards</span></span><span class="dguide">Guide · Rebecca</span></span></article>
+        <article class="dcard" style="--acc:#00e5ff"><span class="dart"><img src="assets/images/domain-cards/osint.webp" alt="OSINT domain card art" loading="lazy" decoding="async"><span class="dnum">01 / 09</span></span><span class="dbody"><span class="dname">OSINT</span><span class="dtag">Connect the dots</span><span class="dtags"><span>Geospatial</span><span>Recon</span><span>Metadata</span><span>Footprints</span></span><span class="dguide">Guide · Falco</span></span></article>
+        <article class="dcard" style="--acc:#ff2a6d"><span class="dart"><img src="assets/images/domain-cards/web.webp" alt="Web domain card art" loading="lazy" decoding="async"><span class="dnum">02 / 09</span></span><span class="dbody"><span class="dname">WEB</span><span class="dtag">Exploit the surface</span><span class="dtags"><span>SSRF</span><span>SQLi</span><span>XSS</span><span>OAuth</span></span><span class="dguide">Guide · Lucy</span></span></article>
+        <article class="dcard" style="--acc:#fcee0a"><span class="dart"><img src="assets/images/domain-cards/crypto.webp" alt="Crypto domain card art" loading="lazy" decoding="async"><span class="dnum">03 / 09</span></span><span class="dbody"><span class="dname">CRYPTO</span><span class="dtag">Break the ciphers</span><span class="dtags"><span>RSA</span><span>AES</span><span>ECC</span><span>Lattice</span></span><span class="dguide">Guide · Kiwi</span></span></article>
+        <article class="dcard" style="--acc:#7c4dff"><span class="dart"><img src="assets/images/domain-cards/forensics.webp" alt="Forensics domain card art" loading="lazy" decoding="async"><span class="dnum">04 / 09</span></span><span class="dbody"><span class="dname">FORENSICS</span><span class="dtag">Find the truth</span><span class="dtags"><span>Memory</span><span>PCAP</span><span>Artifacts</span><span>Logs</span></span><span class="dguide">Guide · Maine</span></span></article>
+        <article class="dcard" style="--acc:#00ffb3"><span class="dart"><img src="assets/images/domain-cards/reverse.webp" alt="Reverse domain card art" loading="lazy" decoding="async"><span class="dnum">05 / 09</span></span><span class="dbody"><span class="dname">REVERSE</span><span class="dtag">Peel back the code</span><span class="dtags"><span>Assembly</span><span>Decompile</span><span>Patching</span><span>Anti-Debug</span></span><span class="dguide">Guide · Pilar</span></span></article>
+        <article class="dcard" style="--acc:#ff7a00"><span class="dart"><img src="assets/images/domain-cards/pwn.webp" alt="Pwn domain card art" loading="lazy" decoding="async"><span class="dnum">06 / 09</span></span><span class="dbody"><span class="dname">PWN</span><span class="dtag">Take control</span><span class="dtags"><span>Overflow</span><span>ROP</span><span>Heap</span><span>ASLR</span></span><span class="dguide">Guide · David</span></span></article>
+        <article class="dcard" style="--acc:#ff4dd8"><span class="dart"><img src="assets/images/characters/dorio.webp" alt="Steganography guide Dorio" loading="lazy" decoding="async"><span class="dnum">07 / 09</span></span><span class="dbody"><span class="dname">STEGO</span><span class="dtag">Hidden in plain sight</span><span class="dtags"><span>LSB</span><span>Pixels</span><span>Audio</span><span>Metadata</span></span><span class="dguide">Guide · Dorio</span></span></article>
+        <article class="dcard" style="--acc:#4dc3ff"><span class="dart"><img src="assets/images/characters/adam-smasher.webp" alt="AI Security guide Adam Smasher" loading="lazy" decoding="async"><span class="dnum">08 / 09</span></span><span class="dbody"><span class="dname">AI SEC</span><span class="dtag">Jailbreak the machine</span><span class="dtags"><span>Injection</span><span>Jailbreak</span><span>Models</span><span>Data</span></span><span class="dguide">Guide · Adam Smasher</span></span></article>
+        <article class="dcard" style="--acc:#c6ff00"><span class="dart"><img src="assets/images/domain-cards/misc.webp" alt="Misc domain card art" loading="lazy" decoding="async"><span class="dnum">09 / 09</span></span><span class="dbody"><span class="dname">MISC</span><span class="dtag">Expect the unexpected</span><span class="dtags"><span>Hardware</span><span>Radio</span><span>Esoteric</span><span>Wildcards</span></span><span class="dguide">Guide · Rebecca</span></span></article>
       </div>
     </div>
   </section>
@@ -239,7 +265,7 @@
     <div class="sec-inner">
       <div class="run-head">
         <div class="sec-kicker">03 // Event</div>
-        <div class="run-badge"><i aria-hidden="true"></i>24-Hour Timeframe</div>
+        <div class="run-badge"><i aria-hidden="true"></i>Offline 9 Hours · Online 24 Hours</div>
         <h2 class="run">The <span>Run</span></h2>
         <div class="run-filters" role="group" aria-label="Filter event phases">
           <button class="run-filter on" type="button" data-filter="all" aria-pressed="true">All Phases</button>
@@ -253,8 +279,8 @@
           <div class="run-slot"><div class="run-card">
             <div class="phase-top"><span>Phase // 01</span><span class="phase-pill">● Active now</span></div>
             <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M12 19h7"/></svg></span><h3><span>Registration</span> Opens</h3></div>
-            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Open now</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Free on CTF7</span></div>
-            <p class="run-note">Teams of 1–5. Solo runners welcome.</p>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Open now</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Offline on Unstop · Online on CTF7</span></div>
+            <p class="run-note">Teams of 1–5. Offline ₹100 per team · online free. Solo runners welcome.</p>
           </div></div>
           <div class="run-node" aria-hidden="true">01</div>
         </article>
@@ -262,28 +288,37 @@
           <div class="run-slot"><div class="run-card">
             <div class="phase-top"><span>Phase // 02</span><span class="phase-pill">● Last call</span></div>
             <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3><span>Registration</span> Closes</h3></div>
-            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>22 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Last call, choom</span></div>
-            <p class="run-note">No entry fee — just lock your team in.</p>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Online · 22 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Registration deadline 22 January 2027 (offline)</span></div>
+            <p class="run-note">Lock your team in — online free, offline ₹100 per team.</p>
           </div></div>
           <div class="run-node" aria-hidden="true">02</div>
         </article>
         <article class="run-row left" data-cat="run" style="--acc:#ff2a6d">
           <div class="run-slot"><div class="run-card">
-            <div class="phase-top"><span>Phase // 03</span><span class="phase-pill">● Critical window</span></div>
-            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h12l-3 4 3 4H5"/></svg></span><h3><span>CTF</span> Starts</h3></div>
-            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>23 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST</span></div>
-            <p class="run-note">24 hours · 9 domains · hybrid online + offline.</p>
+            <div class="phase-top"><span>Phase // 03</span><span class="phase-pill">● Offline · PCCOE Akurdi</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4m0 1h12l-3 4 3 4H5"/></svg></span><h3><span>Offline</span> CTF</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>23 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>9:00 AM – 6:00 PM IST</span></div>
+            <p class="run-note">Reporting 8:30 AM at PCCOE Campus, Akurdi, Pune. Jeopardy-style · bring laptops, chargers and ID · food provided.</p>
           </div></div>
           <div class="run-node" aria-hidden="true">03</div>
         </article>
-        <article class="run-row right" data-cat="run results" style="--acc:#00ffb3">
+        <article class="run-row right" data-cat="run" style="--acc:#00e5ff">
           <div class="run-slot"><div class="run-card">
-            <div class="phase-top"><span>Phase // 04</span><span class="phase-pill">● Results</span></div>
-            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a1 1 0 0 0-1 1c0 2 1.8 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.8 3.5-4 3.5"/></svg></span><h3><span>CTF</span> Ends</h3></div>
-            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>24 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST</span></div>
-            <p class="run-note">Results on CTF7. ₹15,000 online prize pool.</p>
+            <div class="phase-top"><span>Phase // 04</span><span class="phase-pill">● Online · CTF7</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><h3><span>Online</span> CTF Starts</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>23 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST · 24 hours</span></div>
+            <p class="run-note">Free on CTF7 · 9 domains · ₹15,000 prize pool.</p>
           </div></div>
           <div class="run-node" aria-hidden="true">04</div>
+        </article>
+        <article class="run-row left" data-cat="run results" style="--acc:#00ffb3">
+          <div class="run-slot"><div class="run-card">
+            <div class="phase-top"><span>Phase // 05</span><span class="phase-pill">● Results</span></div>
+            <div class="run-title"><span class="run-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a1 1 0 0 0-1 1c0 2 1.8 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.8 3.5-4 3.5"/></svg></span><h3><span>Online</span> CTF Ends</h3></div>
+            <div class="run-date"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>24 Jan 2027</span><span class="sep" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10:00 AM IST</span></div>
+            <p class="run-note">Online results on CTF7 · offline winners announced at PCCOE on 23 Jan.</p>
+          </div></div>
+          <div class="run-node" aria-hidden="true">05</div>
         </article>
       </div>
     </div>
@@ -293,23 +328,118 @@
     <div class="sec-inner">
       <div class="sec-kicker">04 // Prizes</div>
       <h2>Prize <span>Pools</span></h2>
-      <div class="pool-grid">
-        <div class="pool">
-          <div class="pool-label">Online Prize Pool</div>
-          <div class="prize-big">₹15,000</div>
-          <p>Exact split will be announced on CTF7.</p>
-        </div>
-        <div class="pool offline">
-          <div class="pool-label">Offline Prize Pool · Tentative</div>
-          <div class="prize-big">₹20,000</div>
-          <p>₹20,000 offline prize pool (tentative).</p>
-        </div>
+      <div class="track-head">Hybrid Event — Dual Separate Reward Tracks</div>
+      <div class="track-toggle" role="tablist" aria-label="Prize track">
+        <button type="button" role="tab" data-track="offline" class="active" aria-selected="true">Offline Track</button>
+        <button type="button" role="tab" data-track="online" aria-selected="false">Online Track</button>
       </div>
-      <div class="cta">
-        <a class="btn btn-yellow" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online →</a>
-        <button class="btn btn-offline" type="button" data-section="contact">Register Offline</button>
+      <p class="track-sub" id="track-sub-offline">Offline · ₹45,000 — PCCOE Akurdi · 23 Jan, 9 AM–6 PM IST · reporting 8:30 AM · ₹100 per team · participation certificates for all</p>
+      <p class="track-sub" id="track-sub-online" hidden>Online participants — separate remote leaderboard &amp; prize pool · ₹15,000 · CTF7 · 23–24 Jan, 10 AM–10 AM IST (24 hours) · free entry</p>
+      <div class="podium" id="podium-offline">
+        <article class="pod-card pod-runner">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Lucy — to the moon"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="moon-off-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fdff"/><stop offset=".55" stop-color="#00e5ff"/><stop offset="1" stop-color="#0077a8"/></linearGradient></defs><ellipse cx="32" cy="32" rx="29" ry="11" transform="rotate(-24 32 32)" stroke="#00e5ff" stroke-width="1.1" stroke-dasharray="3 4" opacity=".55"/><circle cx="56" cy="19" r="2" fill="#bffcff"/><circle cx="9" cy="46" r="1.6" fill="#00e5ff"/><path fill-rule="evenodd" fill="url(#moon-off-2)" d="M38 5a27 27 0 1 0 21 44A21.5 21.5 0 0 1 38 5z"/><g stroke="#00e5ff" stroke-width="1.7" stroke-linecap="round"><path d="M42 18h8v8M46 38h7v-6M38 48h9"/></g><g fill="#bffcff"><circle cx="50" cy="26" r="2.2"/><circle cx="53" cy="32" r="2"/><circle cx="47" cy="48" r="2"/></g><path d="M48 8v8M44 12h8" stroke="#e6fdff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 02</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="sil-off" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d7dee9"/><stop offset="1" stop-color="#7d8aa0"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#0e4a5c"/><path d="M78 4L60 42l-9-7L62 4z" fill="#0e4a5c" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#sil-off)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#55637a" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#55637a">2</text></svg></div>
+            <h3 class="pod-title">Runner Up</h3>
+            <div class="pod-tag">Fight / Learn / Level Up</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹15,000</div>
+              <div class="pod-sub">+ Certificate</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
+        <article class="pod-card pod-champ">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Champion trophy"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="trophy-off-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5c518"/><stop offset="1" stop-color="#c98a04"/></linearGradient></defs><g stroke="#ffe98a" stroke-width="1.8" stroke-linecap="round"><path d="M9 5v7M5.5 8.5h7M55 38v7M51.5 41.5h7"/></g><path d="M18 14h-7a8.5 8.5 0 0 0 9.5 10.5M46 14h7a8.5 8.5 0 0 1-9.5 10.5" stroke="#f5c518" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M17 11h30v6c0 10.5-6 17.5-15 17.5S17 27.5 17 17z" fill="url(#trophy-off-1)" stroke="#7a5200" stroke-width="1.4"/><rect x="15" y="7" width="34" height="5.5" rx="2.4" fill="#ffe98a" stroke="#7a5200" stroke-width="1.2"/><path d="M32 15.5l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff8d6" stroke="#b8860b" stroke-width="1"/><path d="M21 15c.4 7 2.6 12 6 14.5" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity=".75" fill="none"/><path d="M29 34.5h6l1.2 7h-8.4z" fill="url(#trophy-off-1)" stroke="#7a5200" stroke-width="1.2"/><rect x="23" y="42.5" width="18" height="4" rx="1.6" fill="#ffe98a" stroke="#7a5200" stroke-width="1.1"/><rect x="19.5" y="48" width="25" height="5.5" rx="2" fill="url(#trophy-off-1)" stroke="#7a5200" stroke-width="1.2"/><path d="M24 50.8h16" stroke="#fff8d6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 01</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="gold-off" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f0c94a"/><stop offset="1" stop-color="#a87c14"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#8a6108"/><path d="M78 4L60 42l-9-7L62 4z" fill="#8a6108" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#gold-off)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#7a5200" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#7a5200">1</text></svg></div>
+            <h3 class="pod-title">Champion</h3>
+            <div class="pod-tag">Hack / Solve / Conquer</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹20,000</div>
+              <div class="pod-sub">+ Certificate</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
+        <article class="pod-card pod-third">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Rebecca blaster"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="blaster-off-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2d6"/><stop offset=".55" stop-color="#ff2a6d"/><stop offset="1" stop-color="#a11247"/></linearGradient></defs><path d="M56 12l1.4 3.8L61.2 17l-3.8 1.4L56 22.2l-1.4-3.8L50.8 17l3.8-1.4z" fill="#ffd7e6"/><g transform="rotate(-9 32 34)"><path d="M4 27l11-4v14l-9 4z" fill="url(#blaster-off-3)" stroke="#5c0a28" stroke-width="1.3"/><rect x="14" y="21" width="19" height="13" rx="2.5" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2"/><rect x="31" y="23.5" width="25" height="5.5" rx="2.4" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2"/><rect x="53" y="21.5" width="6" height="9.5" rx="2" fill="url(#blaster-off-3)" stroke="#5c0a28" stroke-width="1.2"/><rect x="37" y="29.5" width="13" height="5.5" rx="2.4" fill="url(#blaster-off-3)" stroke="#5c0a28" stroke-width="1.1"/><path d="M40 31v2.5M44 31v2.5M48 31v2.5" stroke="#5c0a28" stroke-width="1.4" stroke-linecap="round"/><path d="M19 34l-2.5 11h6.5L26 34z" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2" stroke-linejoin="round"/><path d="M27 34.5a4.5 4.5 0 0 0 7 2" stroke="#ff7aa8" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M23.5 30.6c-2.2-1.7-5 .2-4.2 2.5.6 1.9 4.2 3.9 4.2 3.9s3.6-2 4.2-3.9c.8-2.3-2-4.2-4.2-2.5z" fill="#ffc2d6"/><circle cx="17.5" cy="24.5" r="1.5" fill="#ff7aa8"/><path d="M34 26.2h17" stroke="#ffd7e6" stroke-width="1.5" stroke-linecap="round" opacity=".85"/></g></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 03</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="bro-off" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#ffd9ae"/><stop offset=".45" stop-color="#e0a05c"/><stop offset="1" stop-color="#96602a"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#5c1230"/><path d="M78 4L60 42l-9-7L62 4z" fill="#5c1230" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#bro-off)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#6e4517" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#6e4517">3</text></svg></div>
+            <h3 class="pod-title">Third Place</h3>
+            <div class="pod-tag">Curiosity / Logic / Progress</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹10,000</div>
+              <div class="pod-sub">+ Certificate</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
       </div>
-      <p class="reg-note">Offline registration link coming soon — contact coordinators</p>
+      <div class="podium" id="podium-online" hidden>
+        <article class="pod-card pod-runner">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Lucy — to the moon"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="moon-on-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fdff"/><stop offset=".55" stop-color="#00e5ff"/><stop offset="1" stop-color="#0077a8"/></linearGradient></defs><ellipse cx="32" cy="32" rx="29" ry="11" transform="rotate(-24 32 32)" stroke="#00e5ff" stroke-width="1.1" stroke-dasharray="3 4" opacity=".55"/><circle cx="56" cy="19" r="2" fill="#bffcff"/><circle cx="9" cy="46" r="1.6" fill="#00e5ff"/><path fill-rule="evenodd" fill="url(#moon-on-2)" d="M38 5a27 27 0 1 0 21 44A21.5 21.5 0 0 1 38 5z"/><g stroke="#00e5ff" stroke-width="1.7" stroke-linecap="round"><path d="M42 18h8v8M46 38h7v-6M38 48h9"/></g><g fill="#bffcff"><circle cx="50" cy="26" r="2.2"/><circle cx="53" cy="32" r="2"/><circle cx="47" cy="48" r="2"/></g><path d="M48 8v8M44 12h8" stroke="#e6fdff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 02</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="sil-on" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d7dee9"/><stop offset="1" stop-color="#7d8aa0"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#0e4a5c"/><path d="M78 4L60 42l-9-7L62 4z" fill="#0e4a5c" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#sil-on)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#55637a" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#55637a">2</text></svg></div>
+            <h3 class="pod-title">Runner Up</h3>
+            <div class="pod-tag">Fight / Learn / Level Up</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹5,000</div>
+              <div class="pod-sub">CTF7 Online Track</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
+        <article class="pod-card pod-champ">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Champion trophy"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="trophy-on-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f5c518"/><stop offset="1" stop-color="#c98a04"/></linearGradient></defs><g stroke="#ffe98a" stroke-width="1.8" stroke-linecap="round"><path d="M9 5v7M5.5 8.5h7M55 38v7M51.5 41.5h7"/></g><path d="M18 14h-7a8.5 8.5 0 0 0 9.5 10.5M46 14h7a8.5 8.5 0 0 1-9.5 10.5" stroke="#f5c518" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M17 11h30v6c0 10.5-6 17.5-15 17.5S17 27.5 17 17z" fill="url(#trophy-on-1)" stroke="#7a5200" stroke-width="1.4"/><rect x="15" y="7" width="34" height="5.5" rx="2.4" fill="#ffe98a" stroke="#7a5200" stroke-width="1.2"/><path d="M32 15.5l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.1 4.5-.6z" fill="#fff8d6" stroke="#b8860b" stroke-width="1"/><path d="M21 15c.4 7 2.6 12 6 14.5" stroke="#fff8d6" stroke-width="2" stroke-linecap="round" opacity=".75" fill="none"/><path d="M29 34.5h6l1.2 7h-8.4z" fill="url(#trophy-on-1)" stroke="#7a5200" stroke-width="1.2"/><rect x="23" y="42.5" width="18" height="4" rx="1.6" fill="#ffe98a" stroke="#7a5200" stroke-width="1.1"/><rect x="19.5" y="48" width="25" height="5.5" rx="2" fill="url(#trophy-on-1)" stroke="#7a5200" stroke-width="1.2"/><path d="M24 50.8h16" stroke="#fff8d6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 01</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="gold-on" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f0c94a"/><stop offset="1" stop-color="#a87c14"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#8a6108"/><path d="M78 4L60 42l-9-7L62 4z" fill="#8a6108" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#gold-on)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#7a5200" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#7a5200">1</text></svg></div>
+            <h3 class="pod-title">Champion</h3>
+            <div class="pod-tag">Hack / Solve / Conquer</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹7,000</div>
+              <div class="pod-sub">CTF7 Online Track</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
+        <article class="pod-card pod-third">
+          <div class="pod-frame" aria-hidden="true"><i class="pc tl"></i><i class="pc tr"></i><i class="pc bl"></i><i class="pc br"></i><i class="pod-notch l"></i><i class="pod-notch r"></i></div>
+          <div class="pod-emblem" aria-hidden="true" title="Rebecca blaster"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="blaster-on-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2d6"/><stop offset=".55" stop-color="#ff2a6d"/><stop offset="1" stop-color="#a11247"/></linearGradient></defs><path d="M56 12l1.4 3.8L61.2 17l-3.8 1.4L56 22.2l-1.4-3.8L50.8 17l3.8-1.4z" fill="#ffd7e6"/><g transform="rotate(-9 32 34)"><path d="M4 27l11-4v14l-9 4z" fill="url(#blaster-on-3)" stroke="#5c0a28" stroke-width="1.3"/><rect x="14" y="21" width="19" height="13" rx="2.5" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2"/><rect x="31" y="23.5" width="25" height="5.5" rx="2.4" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2"/><rect x="53" y="21.5" width="6" height="9.5" rx="2" fill="url(#blaster-on-3)" stroke="#5c0a28" stroke-width="1.2"/><rect x="37" y="29.5" width="13" height="5.5" rx="2.4" fill="url(#blaster-on-3)" stroke="#5c0a28" stroke-width="1.1"/><path d="M40 31v2.5M44 31v2.5M48 31v2.5" stroke="#5c0a28" stroke-width="1.4" stroke-linecap="round"/><path d="M19 34l-2.5 11h6.5L26 34z" fill="#2a0a18" stroke="#ff2a6d" stroke-width="2" stroke-linejoin="round"/><path d="M27 34.5a4.5 4.5 0 0 0 7 2" stroke="#ff7aa8" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M23.5 30.6c-2.2-1.7-5 .2-4.2 2.5.6 1.9 4.2 3.9 4.2 3.9s3.6-2 4.2-3.9c.8-2.3-2-4.2-4.2-2.5z" fill="#ffc2d6"/><circle cx="17.5" cy="24.5" r="1.5" fill="#ff7aa8"/><path d="M34 26.2h17" stroke="#ffd7e6" stroke-width="1.5" stroke-linecap="round" opacity=".85"/></g></svg></div>
+          <div class="pod-body">
+            <div class="pod-rank">Rank // 03</div>
+            <div class="pod-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="bro-on" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#ffd9ae"/><stop offset=".45" stop-color="#e0a05c"/><stop offset="1" stop-color="#96602a"/></radialGradient></defs><path d="M42 4l18 38 9-7L58 4z" fill="#5c1230"/><path d="M78 4L60 42l-9-7L62 4z" fill="#5c1230" opacity=".68"/><circle cx="60" cy="78" r="35" fill="url(#bro-on)"/><circle cx="60" cy="78" r="27.5" fill="none" stroke="#6e4517" stroke-width="1.6" opacity=".65"/><text x="60" y="90" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="900" font-size="32" fill="#6e4517">3</text></svg></div>
+            <h3 class="pod-title">Third Place</h3>
+            <div class="pod-tag">Curiosity / Logic / Progress</div>
+            <div class="pod-box">
+              <span class="pod-box-label">Cash Prize</span>
+              <div class="pod-amount">₹3,000</div>
+              <div class="pod-sub">CTF7 Online Track</div>
+            </div>
+          </div>
+          <div class="pod-foot" aria-hidden="true"></div>
+        </article>
+      </div>
+            <div class="cta">
+        <a class="btn btn-yellow" href="https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484" target="_blank" rel="noopener">Register Offline</a>
+        <a class="btn btn-offline" href="https://questcon.ctf7.com/" target="_blank" rel="noopener">Register Online</a>
+      </div>
+      <p class="reg-note">Offline ₹100 per team on Unstop · Registration deadline 22 January 2027 (offline) · Online free on CTF7</p>
     </div>
   </section>
 
@@ -317,11 +447,15 @@
     <div class="sec-inner">
       <div class="sec-kicker">05 // Sponsors</div>
       <h2>Backed <span>By</span></h2>
-      <div class="sponsor-grid">
-        <div class="scard"><div class="logo-plate dark"><img class="owasp-dark" src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo"></div><div class="role">Organiser</div><div class="name">OWASP Student Chapter PCCoE</div></div>
-        <div class="scard"><div class="logo-plate dark"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo"></div><div class="role">Sponsor</div><div class="name">IIT Bombay Trust Lab</div></div>
-        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/state-street.jpg" alt="State Street logo"></div><div class="role">Sponsor</div><div class="name">State Street</div></div>
-        <div class="scard"><div class="logo-plate"><img src="assets/images/logos/pccoe.png" alt="PCCOE logo — PCET's Pimpri Chinchwad College of Engineering"></div><div class="role">Supported by</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
+      <div class="backed-label">Organized by</div>
+      <div class="organizer-grid">
+        <div class="scard organizer"><div class="logo-plate"><img src="assets/images/logos/owasp-pccoe.png" alt="OWASP PCCOE logo" width="181" height="56"></div><div class="role">Organizer</div><div class="name">OWASP Student Chapter PCCOE</div></div>
+      </div>
+      <div class="backed-label">Supported by</div>
+      <div class="supported-grid">
+        <div class="scard trustlab wide"><div class="logo-plate"><img src="assets/images/logos/iitb-trustlab.png" alt="IIT Bombay Trust Lab logo" width="1599" height="225" loading="lazy" decoding="async"></div><div class="role">Supported by</div><div class="name">IIT Bombay Trust Lab</div></div>
+        <div class="scard statestreet"><div class="logo-plate"><img src="assets/images/logos/state-street.jpg" alt="State Street logo" width="640" height="470" loading="lazy" decoding="async"></div><div class="role">Supported by</div><div class="name">State Street</div></div>
+        <div class="scard pccoe"><div class="logo-plate"><img src="assets/images/logos/pccoe.png" alt="PCCOE logo — PCET's Pimpri Chinchwad College of Engineering" width="239" height="213" loading="lazy" decoding="async"></div><div class="role">Supported by</div><div class="name">PCCOE Dept. of Computer Engineering + CESA</div></div>
       </div>
     </div>
   </section>
@@ -333,9 +467,12 @@
       <div class="faq-list">
         <details><summary>Team size?</summary><div class="ans">1–5 members. Solo runners welcome.</div></details>
         <details><summary>Beginner-friendly?</summary><div class="ans">Yes — beginners welcome.</div></details>
-        <details><summary>Online or offline?</summary><div class="ans">Hybrid — online + offline.</div></details>
-        <details><summary>Entry fee?</summary><div class="ans">Free. Register at <a href="https://questcon.ctf7.com/" target="_blank" rel="noopener">questcon.ctf7.com</a>.</div></details>
-        <details><summary>Which platform?</summary><div class="ans">CTF7.</div></details>
+        <details><summary>Online or offline?</summary><div class="ans">Both. <b>Offline:</b> 23 Jan 2027, 9 AM–6 PM IST at PCCOE Campus, Akurdi, Pune (reporting 8:30 AM). <b>Online:</b> 23–24 Jan 2027, 10 AM–10 AM IST (24 hours) on CTF7.</div></details>
+        <details><summary>Entry fee?</summary><div class="ans">Offline is ₹100 per team on <a href="https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484" target="_blank" rel="noopener">Unstop</a>. Online is free on <a href="https://questcon.ctf7.com/" target="_blank" rel="noopener">questcon.ctf7.com</a>.</div></details>
+        <details><summary>Which platform?</summary><div class="ans">Offline registration is on Unstop; the online CTF runs on CTF7. The offline round is jeopardy-style at PCCOE Akurdi.</div></details>
+        <details><summary>Registration deadline?</summary><div class="ans">Online registration closes 22 Jan 2027. Registration deadline 22 January 2027 (offline) on <a href="https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484" target="_blank" rel="noopener">Unstop</a>.</div></details>
+        <details><summary>What should offline teams bring?</summary><div class="ans">Laptops, chargers and college ID. Food is provided, and every participant gets a certificate.</div></details>
+        <details><summary>Prizes?</summary><div class="ans">Offline prizes are worth ₹45,000 — Winner ₹20,000, First Runner-Up ₹15,000, Second Runner-Up ₹10,000. Online prizes total ₹15,000 — First ₹7,000, Second ₹5,000, Third ₹3,000.</div></details>
       </div>
     </div>
   </section>
@@ -383,7 +520,7 @@
               Sector 26, Pradhikaran, Nigdi,<br>
               Pune, Maharashtra 411044
             </address>
-            <a class="btn btn-ghost map-link" href="https://maps.google.com/?q=Pimpri+Chinchwad+College+of+Engineering+Pune" target="_blank" rel="noopener">Open in Maps →</a>
+            <a class="btn btn-ghost map-link" href="https://maps.google.com/?q=Pimpri+Chinchwad+College+of+Engineering+Pune" target="_blank" rel="noopener">Open in Maps</a>
           </article>
         </div>
         <div class="contact-col">
@@ -412,7 +549,7 @@
                 <label for="cfMessage">Your Message <span class="req" aria-hidden="true">*</span></label>
                 <textarea id="cfMessage" name="message" placeholder="Write your message here…" required></textarea>
               </div>
-              <button class="btn btn-yellow msg-send" type="submit">Send Message →</button>
+              <button class="btn btn-yellow msg-send" type="submit">Send Message</button>
               <p class="msg-status" id="cfStatus" role="status" aria-live="polite"></p>
               <p class="msg-note" id="cfNote">Opens your email app, addressed to <b>suyog.jadhav24@pccoepune.org</b></p>
             </form>
@@ -431,14 +568,16 @@
       <a href="https://discord.gg/ucs7zqR78U" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H9l-4 4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg>Discord</a>
       <a href="https://www.instagram.com/pccoe_owasp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><path d="M17 7h.01"/></svg>Instagram</a>
       <a href="https://www.linkedin.com/company/owasp-student-chapter-pccoe/posts/?feedView=all" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10v8M6 6h.01M11 18v-5a3 3 0 0 1 6 0v5M11 10v1"/></svg>LinkedIn</a>
-      <a class="reg" href="https://questcon.ctf7.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>Register</a>
+      <a class="reg" href="https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>Register Offline</a>
+      <a class="reg" href="https://questcon.ctf7.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4m0 1h11l-3 4 3 4H6"/></svg>Register Online</a>
     </div>
   </footer>
 </main>
 
-<script src="js/vendor/three.min.js"></script>
+
 <script src="js/city-entry.js"></script>
 <script src="js/main.js"></script>
+<script src="js/prizes-toggle.js"></script>
 <script src="js/run-filters.js"></script>
 <script src="js/contact.js"></script>
 </body>
