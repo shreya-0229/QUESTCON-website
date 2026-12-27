@@ -33,7 +33,10 @@ questcon-project/
 │                               # feels moving in one direction with
 │                               # no seams/ghost bars; then train
 │                               # doors close and the light seam
-│                               # opens into the hero (+ safe-area)
+│                               # opens into the hero (+ safe-area);
+│                               # trailing block: logo true-aspect
+│                               # plates + WhatsApp/links styles
+│                               # (kept last for cascade order)
 ├── js/
 │   ├── city-entry.js           # Train-ride start/loading page: live
 │   │                           # countdown, loading progress, scroll
@@ -96,7 +99,7 @@ questcon-project/
 │       │   ├── pwn.webp
 │       │   └── misc.webp
 │       └── logos/              # Organiser / sponsor logos
-│           ├── owasp-pccoe.png    # OWASP PCCOE logo (top-left nav + Backed By)
+│           ├── owasp-pccoe.png    # OWASP PCCOE logo (intro top-right + top-left nav + Backed By)
 │           ├── state-street.jpg   # Intro + hero sponsor plate + Backed By
 │           ├── iitb-trustlab.png  # Official white IIT Bombay Trust Lab logo
 │           │                      # (intro + hero plate + Backed By card)
@@ -155,7 +158,12 @@ for cleanliness.
 
 ## Backend
 
-Offline registration runs on Unstop (https://unstop.com/p/questcon-ctf-27-owasp-student-chapter-pccoe-1879484); online registration runs on CTF7 (https://questcon.ctf7.com/). The contact form
+Offline registration runs on Unstop (https://unstop.com/o/XNoF0gf); online registration runs on CTF7 (https://questcon.ctf7.com/, direct
+registration https://questcon.ctf7.com/console/). WhatsApp groups (offline +
+online), CTFtime listing, OWASP meeting/chapter links and the current Discord
+invite are linked from the Register card, FAQ, Contact "All Important Links"
+block and footer; organizer/supporter logos keep their true aspect on
+equal-height plates (start page, hero, Backed By, footer strip). The contact form
 POSTs to a chapter-owned Google Apps Script web app (source:
 [`api/contact-apps-script.gs`](api/contact-apps-script.gs); endpoint URL is
 `CONTACT_ENDPOINT` at the top of `js/contact.js`), which saves messages to a

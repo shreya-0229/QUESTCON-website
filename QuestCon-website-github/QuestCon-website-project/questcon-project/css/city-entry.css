@@ -692,3 +692,115 @@ body.ce-revealing #city {
   #city-entry-stage.ce-hidden *{ animation-play-state:paused !important; }
   body.ce-intro-active #grain,body.ce-intro-active .scan{ display:none; }
 
+  /* ============================================================
+     SUYOG 2026-12-27 — logos + important links.
+     Logo audit: the wide Trust Lab mark was forced width:100%
+     with max-height capped, squashing it vertically; tall marks
+     forced height:100% risked the same sideways. Every logo now
+     keeps its true aspect (contain, auto both axes), plates in a
+     strip share one height, dark marks sit on dark plates and
+     white-box marks on clean white plates, nothing cropped.
+     ============================================================ */
+  #hero .sponsor-plate img,#city-entry-stage .ce-sponsor-plate img,
+  .scard .logo-plate img,.foot-logo img{
+    width:auto !important; height:auto !important;
+    max-width:100% !important; max-height:100% !important;
+    object-fit:contain !important; display:block; }
+  /* start + hero supported strips: equal plate height, wide mark
+     gets the wider plate, both centred with breathing room */
+  #hero .sponsor-plates,#city-entry-stage .ce-sponsor-plates{
+    align-items:stretch; }
+  #hero .sponsor-plate{ height:3.7rem; padding:.5rem .9rem; }
+  #hero .sponsor-plate.trustlab{ flex:2.6 1 0; }
+  #hero .sponsor-plate.statestreet{ flex:.72 1 0; }
+  #city-entry-stage .ce-sponsor-plate{ height:4rem; padding:.5rem .9rem; }
+  #city-entry-stage .ce-sponsor-plate.trustlab{ flex:2.6 1 0; }
+  #city-entry-stage .ce-sponsor-plate.statestreet{ flex:.72 1 0; }
+  /* OWASP PCCOE lockup is a small file: never display it wider
+     than it can stay sharp */
+  #hero .hero-owasp{ width:min(12.5rem,62vw); padding:.7rem 1.1rem; }
+  .owasp-logo{ height:1.9rem; width:auto; }
+  /* Backed By: one plate height for organizer + all supporters */
+  .scard .logo-plate,.scard.organizer .logo-plate,
+  .scard.trustlab .logo-plate{ height:7rem; padding:1rem 1.4rem;
+    display:flex; align-items:center; justify-content:center; }
+  .scard.organizer .logo-plate img{ max-width:min(13rem,80%) !important; }
+  .scard.trustlab .logo-plate img{ max-width:min(30rem,94%) !important; }
+  /* footer logo strip: same equal-height clean plates */
+  .foot-logos{ margin:1.5rem auto 0; display:flex; flex-wrap:wrap;
+    justify-content:center; align-items:stretch; gap:.6rem;
+    max-width:52rem; }
+  .foot-logo{ display:flex; align-items:center; justify-content:center;
+    height:3.4rem; padding:.45rem .8rem; flex:1 1 8rem; max-width:13rem;
+    clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px); }
+  .foot-logo.wide{ flex:2 1 13rem; max-width:19rem; }
+  .foot-logo.dark{ background:#05060f; border:1px solid rgba(252,238,10,.45); }
+  .foot-logo.light{ flex:.72 1 6.5rem; max-width:9rem; background:#fff; box-shadow:inset 0 0 0 1px rgba(3,4,12,.2); }
+  /* WhatsApp links on the Register card */
+  .sc-wa{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+  .sc-wa a{ display:inline-flex; align-items:center; gap:.4rem;
+    min-height:2.4rem; padding:.45rem .75rem; color:#b9ffd9;
+    text-decoration:none; font-weight:700; font-size:.88rem;
+    letter-spacing:.04em; background:rgba(37,211,102,.1);
+    border:1px solid rgba(37,211,102,.55);
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+  .sc-wa a:hover{ color:#fff; border-color:#25d366; background:rgba(37,211,102,.2); }
+  .sc-wa svg{ width:1rem; height:1rem; flex:0 0 auto; }
+  /* All Important Links (Contact) */
+  .links-block{ margin-top:2.4rem; }
+  .links-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:1rem; margin-top:1rem; }
+  .links-col{ background:rgba(6,8,20,.88); min-width:0;
+    border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);
+    border-top:3px solid var(--acc); padding:1.15rem 1.2rem 1rem;
+    clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px)); }
+  .links-col h3{ font-family:"Orbitron",sans-serif; font-weight:900;
+    text-transform:uppercase; font-size:.92rem; letter-spacing:.08em;
+    color:#fff; margin-bottom:.7rem; }
+  .links-col a{ display:flex; align-items:center; min-height:2.6rem;
+    padding:.45rem .2rem; color:#d6dcf7; text-decoration:none;
+    font-weight:700; font-size:1rem; letter-spacing:.02em;
+    border-bottom:1px dashed rgba(255,255,255,.14); overflow-wrap:anywhere; }
+  .links-col a:last-child{ border-bottom:0; }
+  .links-col a:hover{ color:var(--yellow); }
+  @media (max-width:900px){ .links-grid{ grid-template-columns:1fr; } }
+  @media (max-width:640px){
+    #hero .sponsor-plate{ height:3.15rem; padding:.4rem .55rem; }
+    #city-entry-stage .ce-sponsor-plate{ height:3.3rem; padding:.4rem .55rem; }
+    .scard .logo-plate,.scard.organizer .logo-plate,
+    .scard.trustlab .logo-plate{ height:5.8rem; padding:.8rem 1rem; }
+    .foot-logo{ height:3rem; flex-basis:7rem; }
+    .foot-logo.wide{ flex-basis:11rem; }
+    #hero .hero-owasp{ width:min(11rem,60vw); padding:.6rem .9rem; }
+  }
+
+  /* Intro top-right corner: OWASP PCCOE plate in the extreme corner,
+     Skip Intro shifted left of it on the same row (matching height),
+     so neither covers the title/countdown below. Same dark plate as
+     the hero OWASP lockup; the mark keeps its true aspect and stays
+     under its native 181px width so it never goes soft. */
+  #city-entry-stage{ --ce-corner-w:11rem; --ce-corner-h:3.9rem; }
+  #city-entry-stage .ce-owasp-corner{ position:absolute;
+    top:clamp(.85rem,2.5vh,1.35rem); right:clamp(.85rem,3vw,2rem);
+    z-index:6; width:var(--ce-corner-w); height:var(--ce-corner-h);
+    padding:.5rem .75rem; display:flex; align-items:center;
+    justify-content:center; pointer-events:none;
+    background:rgba(3,4,12,.94); border:1px solid rgba(0,229,255,.75);
+    box-shadow:0 14px 36px rgba(0,0,0,.6), 0 0 26px rgba(0,229,255,.35),
+      inset 0 0 18px rgba(0,229,255,.12);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
+  #city-entry-stage .ce-owasp-corner img{ width:auto; height:auto;
+    max-width:100%; max-height:100%; object-fit:contain; display:block; }
+  #city-entry-stage .ce-skip-btn{
+    right:calc(clamp(.85rem,3vw,2rem) + var(--ce-corner-w) + .6rem);
+    min-height:var(--ce-corner-h); }
+  @media (max-height:720px){
+    #city-entry-stage{ --ce-corner-w:9.75rem; --ce-corner-h:3.3rem; }
+    #city-entry-stage .ce-owasp-corner{ padding:.4rem .6rem; }
+  }
+  @media (max-width:640px){
+    #city-entry-stage{ --ce-corner-w:8.5rem; --ce-corner-h:3.15rem; }
+    #city-entry-stage .ce-owasp-corner{ padding:.4rem .6rem; }
+    #city-entry-stage .ce-skip-btn{
+      right:calc(clamp(.85rem,3vw,2rem) + var(--ce-corner-w) + .5rem); }
+  }

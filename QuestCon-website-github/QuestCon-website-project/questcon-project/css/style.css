@@ -1887,7 +1887,7 @@
      equal plate heights, nothing stretched or cropped */
   #hero .sponsor-plate,#city-entry-stage .ce-sponsor-plate{ align-items:center; }
   #hero .sponsor-plate.trustlab{ flex:1.85 1 0; }
-  #hero .sponsor-plate.statestreet{ flex:1 1 0; }
+  #hero .sponsor-plate.statestreet{ flex:.72 1 0; }
   #hero .sponsor-plate img,#city-entry-stage .ce-sponsor-plate img{
     width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; }
   #hero .hero-owasp{ width:min(13.5rem,62vw); }
