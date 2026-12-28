@@ -804,3 +804,103 @@ body.ce-revealing #city {
     #city-entry-stage .ce-skip-btn{
       right:calc(clamp(.85rem,3vw,2rem) + var(--ce-corner-w) + .5rem); }
   }
+
+  /* ============================================================
+     OFFICIAL LOGOS 2026-12-28 — Suyog: "Use the official ones"
+     IITB Trust Lab + State Street: official white marks from the
+     Drive folder; OWASP: official wasp emblem from
+     ctf.owasppccoe.in paired with an OWASP PCCOE text lockup.
+     All three are transparent white artwork, so every plate is
+     dark now (State Street's old white plate is gone); only the
+     PCCOE emblem keeps its white plate, bigger with less padding.
+     Plate widths follow each mark's aspect (Trust Lab 6.7:1,
+     State Street 3.5:1) so both marks render at near-equal
+     visual height in every strip. Nothing stretched or cropped.
+     ============================================================ */
+  .owasp-lockup{ display:inline-flex; align-items:center; gap:.55em;
+    line-height:1; color:#fff; text-shadow:none; }
+  .owasp-lockup img.owasp-wasp{ height:2.5em !important; width:auto !important;
+    max-width:none !important; max-height:none !important;
+    display:block; flex:0 0 auto; }
+  .owasp-lockup-text{ display:flex; flex-direction:column; gap:.22em;
+    text-align:left; }
+  .owasp-lockup-text b{ font-family:"Rajdhani",system-ui,sans-serif;
+    font-weight:700; font-size:1em; letter-spacing:.1em; color:#fff; }
+  .owasp-lockup-text small{ font-family:"Rajdhani",system-ui,sans-serif;
+    font-weight:600; font-size:.52em; letter-spacing:.46em;
+    color:#c9d2f2; }
+
+  /* nav: wasp lockup left of QUESTCON, no blend trick needed */
+  .wordmark .owasp-lockup{ font-size:.7rem; }
+  @media (max-width:560px){ .wordmark .owasp-lockup{ font-size:.76rem; } }
+
+  /* intro top-right corner plate */
+  #city-entry-stage .ce-owasp-corner .owasp-lockup{ font-size:1rem; }
+  @media (max-height:720px){
+    #city-entry-stage .ce-owasp-corner .owasp-lockup{ font-size:.88rem; } }
+  @media (max-width:640px){
+    #city-entry-stage .ce-owasp-corner .owasp-lockup{ font-size:.8rem; } }
+
+  /* hero OWASP plate */
+  #hero .hero-owasp{ width:min(13.5rem,62vw); }
+  #hero .hero-owasp .owasp-lockup{ font-size:1.35rem; }
+  @media (max-height:760px){ #hero .hero-owasp .owasp-lockup{ font-size:1.15rem; } }
+  @media (max-width:640px){
+    #hero .hero-owasp{ width:min(11.5rem,62vw); }
+    #hero .hero-owasp .owasp-lockup{ font-size:1.05rem; } }
+
+  /* intro + hero supported strips: dark plates, aspect-matched widths */
+  #city-entry-stage .ce-sponsors{ width:min(34rem,92vw); }
+  #hero .sponsor-plate{ height:4.4rem; padding:.5rem .85rem; }
+  #city-entry-stage .ce-sponsor-plate{ height:4rem; padding:.5rem .7rem; }
+  #hero .sponsor-plate.trustlab,#city-entry-stage .ce-sponsor-plate.trustlab{
+    flex:1.95 1 0; background:rgba(4,5,16,.96);
+    border:1px solid rgba(252,238,10,.85); }
+  #hero .sponsor-plate.statestreet,#city-entry-stage .ce-sponsor-plate.statestreet{
+    flex:1 1 0; background:rgba(4,5,16,.96);
+    border:1px solid rgba(0,229,255,.75);
+    box-shadow:inset 0 0 18px rgba(0,229,255,.1); }
+  @media (max-height:760px){ #hero .sponsor-plate{ height:3.9rem; } }
+  @media (max-width:640px){
+    #hero .sponsor-plate{ height:3.3rem; padding:.4rem .55rem; }
+    #city-entry-stage .ce-sponsor-plate{ height:3.4rem; padding:.4rem .5rem; }
+  }
+
+  /* Backed By: dark plates for the white marks, capped mark
+     heights so organizer/supporters carry equal visual weight;
+     PCCOE emblem fills its plate with minimal padding */
+  .scard.organizer .logo-plate{ background:#05060f; }
+  .scard.organizer .owasp-lockup{ font-size:1.55rem; }
+  .scard.trustlab .logo-plate{ background:#05060f;
+    border:1px solid rgba(252,238,10,.55); }
+  .scard.trustlab .logo-plate img{ max-height:3.3rem !important;
+    max-width:min(26rem,96%) !important; }
+  .scard.statestreet .logo-plate{ background:#05060f;
+    border:1px solid rgba(0,229,255,.55); box-shadow:none; }
+  .scard.statestreet .logo-plate img{ max-height:3.5rem !important;
+    max-width:min(15rem,92%) !important; }
+  .scard.pccoe .logo-plate{ padding:.45rem; }
+  .scard.pccoe .logo-plate img{ max-height:5.9rem !important; }
+  @media (max-width:640px){
+    .scard.organizer .owasp-lockup{ font-size:1.25rem; }
+    .scard.trustlab .logo-plate img{ max-height:2.6rem !important; }
+    .scard.statestreet .logo-plate img{ max-height:2.9rem !important; }
+    .scard.pccoe .logo-plate img{ max-height:4.9rem !important; }
+  }
+
+  /* footer strip: same dark plates, widths balanced by aspect */
+  .foot-logos{ max-width:54rem; }
+  .foot-logo{ height:3.6rem; }
+  .foot-logo.owasp{ flex:1.15 1 8.5rem; max-width:12rem; }
+  .foot-logo.owasp .owasp-lockup{ font-size:.82rem; }
+  .foot-logo.wide{ flex:2.3 1 15rem; max-width:21rem; }
+  .foot-logo.statestreet{ flex:1.4 1 10rem; max-width:13rem;
+    border-color:rgba(0,229,255,.5); }
+  .foot-logo.pccoe{ flex:.75 1 6rem; max-width:7.5rem; padding:.3rem; }
+  @media (max-width:640px){
+    .foot-logo{ height:3.2rem; }
+    .foot-logo.owasp{ flex-basis:8rem; }
+    .foot-logo.wide{ flex-basis:12rem; }
+    .foot-logo.statestreet{ flex-basis:8.5rem; }
+    .foot-logo.pccoe{ flex-basis:5.5rem; max-width:7rem; }
+  }

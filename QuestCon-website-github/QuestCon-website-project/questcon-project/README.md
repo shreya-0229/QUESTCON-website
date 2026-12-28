@@ -99,10 +99,11 @@ questcon-project/
 │       │   ├── pwn.webp
 │       │   └── misc.webp
 │       └── logos/              # Organiser / sponsor logos
-│           ├── owasp-pccoe.png    # OWASP PCCOE logo (intro top-right + top-left nav + Backed By)
-│           ├── state-street.jpg   # Intro + hero sponsor plate + Backed By
-│           ├── iitb-trustlab.png  # Official white IIT Bombay Trust Lab logo
-│           │                      # (intro + hero plate + Backed By card)
+│           ├── owasp-wasp.png     # Official OWASP wasp emblem (ctf.owasppccoe.in)
+│           │                      # + OWASP PCCOE text lockup (intro top-right,
+│           │                      # top-left nav, hero, Backed By, footer)
+│           ├── state-street-official.png    # Official white State Street logo (Drive)
+│           ├── iitb-trust-lab-official.png  # Official white IITB Trust Lab logo (Drive)
 │           └── pccoe.png          # Correct PCCOE college logo
 ├── api/
 │   ├── contact-apps-script.gs  # Google Apps Script contact-form backend
@@ -161,9 +162,10 @@ for cleanliness.
 Offline registration runs on Unstop (https://unstop.com/o/XNoF0gf); online registration runs on CTF7 (https://questcon.ctf7.com/, direct
 registration https://questcon.ctf7.com/console/). WhatsApp groups (offline +
 online), CTFtime listing, OWASP meeting/chapter links and the current Discord
-invite are linked from the Register card, FAQ, Contact "All Important Links"
+invite are linked from the FAQ, Contact "All Important Links"
 block and footer; organizer/supporter logos keep their true aspect on
-equal-height plates (start page, hero, Backed By, footer strip). The contact form
+equal-height dark plates (start page, hero, Backed By, footer strip;
+PCCOE emblem keeps its white plate). The contact form
 POSTs to a chapter-owned Google Apps Script web app (source:
 [`api/contact-apps-script.gs`](api/contact-apps-script.gs); endpoint URL is
 `CONTACT_ENDPOINT` at the top of `js/contact.js`), which saves messages to a
