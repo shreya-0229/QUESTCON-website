@@ -3,8 +3,9 @@
 Scroll-through Night City website for QuestCon CTF 2027 (organized by OWASP
 Student Chapter PCCoE; supported by IIT Bombay Trust Lab and State Street).
 Hybrid: offline 23 Jan 2027, 9 AM–6 PM IST at PCCOE Akurdi (₹100/team on
-Unstop, registration deadline 22 January 2027; prizes ₹20,000/₹15,000/₹10,000 + certificates) and online
-23–24 Jan 2027, 10 AM–10 AM IST (free on CTF7; prizes ₹7,000/₹5,000/₹3,000).
+Unstop, registration deadline 16 January 2027; prizes ₹20,000/₹15,000/₹10,000 + certificates) and online
+23–24 Jan 2027, 10 AM–10 AM IST (free on CTF7, registration deadline
+22 January 2027; prizes ₹7,000/₹5,000/₹3,000). ₹60,000 cash prizes total.
 9 domains, teams of 1–5.
 
 This is the multi-file version of the site that was previously deployed as one
@@ -58,6 +59,7 @@ questcon-project/
 │                               # form POSTing to Google Apps Script
 ├── assets/
 │   ├── favicon.svg
+│   ├── og-image.jpg        # 1200x630 SEO/Open Graph share preview
 │   └── images/
 │       ├── journey-train.webp     # Single clean train artwork for the
 │       │                          # start/loading page + scroll pan
@@ -103,8 +105,7 @@ questcon-project/
 │           │                      # + OWASP PCCOE text lockup (intro top-right,
 │           │                      # top-left nav, hero, Backed By, footer)
 │           ├── state-street-official.png    # Official white State Street logo (Drive)
-│           ├── iitb-trust-lab-official.png  # Official white IITB Trust Lab logo (Drive)
-│           └── pccoe.png          # Correct PCCOE college logo
+│           └── iitb-trust-lab-official.png  # Official white IITB Trust Lab logo (Drive)
 ├── api/
 │   ├── contact-apps-script.gs  # Google Apps Script contact-form backend
 │   │                           # (Sheet + coordinator email; deployed
@@ -165,7 +166,9 @@ online), CTFtime listing, OWASP meeting/chapter links and the current Discord
 invite are linked from the FAQ, Contact "All Important Links"
 block and footer; organizer/supporter logos keep their true aspect on
 equal-height dark plates (start page, hero, Backed By, footer strip;
-PCCOE emblem keeps its white plate). The contact form
+Supported by is IITB Trust Lab + State Street only). SEO/Open Graph
+preview tags in index.html point at https://questcon.owasppccoe.in/
+with assets/og-image.jpg (1200x630) as the share image. The contact form
 POSTs to a chapter-owned Google Apps Script web app (source:
 [`api/contact-apps-script.gs`](api/contact-apps-script.gs); endpoint URL is
 `CONTACT_ENDPOINT` at the top of `js/contact.js`), which saves messages to a
